@@ -1,2 +1,139 @@
-% Escrita no Passo 4.
-\textit{Seção em desenvolvimento.}
+Esta seção descreve o pipeline proposto, chamado aqui de \textbf{pipeline de legendagem com restauração adaptativa}. A ideia central é tratar o modelo de \textit{image captioning} como uma caixa-preta pré-treinada e atuar apenas sobre sua entrada: antes de gerar a legenda, um módulo de processamento digital de imagens mede características simples da imagem, decide quais degradações estão presentes e aplica somente as restaurações correspondentes. Quando nenhuma degradação é detectada, a imagem é enviada sem alterações.
+
+\subsection{Visão geral}
+
+A Figura~\ref{fig:pipeline} apresenta a organização do pipeline em três módulos: o \textbf{detector de degradações}, que calcula quatro medidas sobre a imagem de entrada; o \textbf{módulo de restauração}, que aplica, em uma ordem fixa, apenas as técnicas indicadas pelo detector; e o \textbf{módulo de legendagem}, formado por um modelo pré-treinado cujos pesos não são modificados. Como a proposta não depende da arquitetura do modelo de legendas, o mesmo módulo de restauração pode ser combinado com qualquer um dos modelos discutidos na Seção~\ref{sec:revisao}.
+
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[
+  font=\small,
+  node distance=0.45cm,
+  bloco/.style={draw, rounded corners, align=center, minimum height=1.2cm, inner sep=4pt, fill=gray!8},
+  dado/.style={align=center, inner sep=2pt},
+  seta/.style={-{Stealth[length=2.2mm]}, thick}
+]
+\node[dado] (g) {Imagem\\de entrada\\$g$};
+\node[bloco, right=of g] (det) {\textbf{Detector}\\brilho $\mu$, ruído $\hat{\sigma}$\\nitidez $V_L$, blocos $B$};
+\node[bloco, right=of det, align=left] (rest) {\textbf{Restauração}\\1. correção gama\\2. filtro bilateral\\3. \textit{non-local means}\\4. máscara de nitidez};
+\node[bloco, right=of rest] (cap) {\textbf{Legendagem}\\BLIP, GIT ou\\Florence-2};
+\node[dado, right=of cap] (c) {Legenda\\$c$};
+\draw[seta] (g) -- (det);
+\draw[seta] (det) -- node[above, font=\scriptsize]{$d$} (rest);
+\draw[seta] (rest) -- node[above, font=\scriptsize]{$\hat{f}$} (cap);
+\draw[seta] (cap) -- (c);
+\end{tikzpicture}
+\caption{Pipeline proposto. O detector produz o vetor de decisões $d$, que indica quais restaurações serão aplicadas; a imagem restaurada $\hat{f}$ é então enviada ao modelo de legendas pré-treinado.}
+\label{fig:pipeline}
+\end{figure}
+
+\subsection{Modelo de degradação}
+
+Segundo o modelo clássico de degradação e restauração \citep{Gonzalez2018DIP}, uma imagem observada $g$ pode ser descrita a partir da imagem ideal $f$ como
+\begin{equation}
+g(x,y) = h(x,y) * f(x,y) + \eta(x,y),
+\label{eq:degradacao}
+\end{equation}
+em que $h$ é a função de espalhamento de ponto do sistema de aquisição, $*$ denota convolução e $\eta$ é o ruído aditivo. Neste trabalho, são consideradas quatro degradações comuns em imagens reais: \textbf{ruído}, modelado como ruído gaussiano aditivo ($\eta$); \textbf{borramento}, modelado como convolução com um núcleo gaussiano ($h$); \textbf{compressão JPEG} com baixa qualidade, que introduz artefatos de bloco nas fronteiras dos blocos de $8\times8$ pixels; e \textbf{baixa iluminação}, modelada como uma transformação de intensidade que reduz o brilho e comprime os tons escuros. Os parâmetros utilizados para gerar cada degradação são apresentados na Seção~\ref{sec:experimentos}.
+
+\subsection{Detector de degradações}
+
+O detector opera sobre a luminância $Y = 0{,}299R + 0{,}587G + 0{,}114B$, com intensidades normalizadas no intervalo $[0,1]$, e calcula uma medida para cada tipo de degradação. Todas as medidas são obtidas sem referência, ou seja, sem acesso à imagem original, e têm custo linear no número de pixels $N$.
+
+\textbf{Brilho médio.} A baixa iluminação é identificada pela média da luminância:
+\begin{equation}
+\mu = \frac{1}{N}\sum_{x,y} Y(x,y).
+\end{equation}
+
+\textbf{Nível de ruído.} O desvio padrão do ruído é estimado pelo estimador de mediana dos desvios absolutos aplicado aos coeficientes da sub-banda diagonal de maior resolução ($HH_1$) da transformada \textit{wavelet} \citep{Donoho1994Wavelet}:
+\begin{equation}
+\hat{\sigma} = \frac{\operatorname{mediana}\left(|HH_1|\right)}{0{,}6745}.
+\end{equation}
+Como essa sub-banda contém predominantemente detalhes finos, que são dominados pelo ruído, a estimativa é pouco afetada pelo conteúdo da imagem.
+
+\textbf{Nitidez.} O borramento é identificado pela variância da resposta do operador Laplaciano \citep{PechPacheco2000Laplacian}:
+\begin{equation}
+V_L = \operatorname{Var}\left(\nabla^2 Y\right), \qquad
+\nabla^2 \approx \begin{bmatrix} 0 & 1 & 0\\ 1 & -4 & 1\\ 0 & 1 & 0 \end{bmatrix}.
+\end{equation}
+Como o Laplaciano realça bordas, uma imagem borrada produz respostas fracas e, consequentemente, variância baixa.
+
+\textbf{Artefatos de bloco.} A compressão JPEG processa a imagem em blocos de $8\times8$ pixels, e, em qualidades baixas, surgem descontinuidades nas fronteiras desses blocos. Inspirado em medidas de blocagem sem referência \citep{Wang2002Blockiness}, o detector compara a diferença média entre pixels vizinhos localizados em lados opostos de uma fronteira de bloco, $D_{\text{borda}}$, com a diferença média entre os demais pares de pixels vizinhos, $D_{\text{interno}}$, considerando as direções horizontal e vertical:
+\begin{equation}
+B = \frac{D_{\text{borda}}}{D_{\text{interno}}}.
+\end{equation}
+Em imagens sem compressão, as fronteiras não têm nada de especial, e $B \approx 1$; com compressão forte, $B > 1$.
+
+Cada medida é comparada a um limiar, gerando o vetor de decisões $d = (d_{\text{escura}}, d_{\text{bloco}}, d_{\text{ruído}}, d_{\text{borrada}})$, com $d_{\text{escura}} = [\mu < \tau_{\mu}]$, $d_{\text{bloco}} = [B > \tau_B]$, $d_{\text{ruído}} = [\hat{\sigma} > \tau_{\sigma}]$ e $d_{\text{borrada}} = [V_L < \tau_L]$. Os limiares são escolhidos em um conjunto de calibração disjunto do conjunto de avaliação, conforme descrito na Seção~\ref{sec:experimentos}.
+
+\subsection{Módulo de restauração}
+
+Para cada degradação detectada, é aplicada uma técnica clássica de restauração ou realce \citep{Gonzalez2018DIP}:
+
+\textbf{Correção gama adaptativa (baixa iluminação).} Cada canal é transformado por $\hat{f} = g^{\gamma}$, com o expoente escolhido para levar o brilho médio a $0{,}5$:
+\begin{equation}
+\gamma = \operatorname{clip}\left(\frac{\ln 0{,}5}{\ln \mu},\; \gamma_{\min},\; 1\right).
+\end{equation}
+Como $\gamma \leq 1$, a transformação apenas clareia a imagem, expandindo os tons escuros; o limite inferior $\gamma_{\min}$ evita amplificação excessiva.
+
+\textbf{Filtro bilateral (artefatos de bloco).} O filtro bilateral \citep{Tomasi1998Bilateral} calcula, para cada pixel, uma média ponderada dos vizinhos em que o peso depende tanto da distância espacial quanto da diferença de intensidade. Dessa forma, as pequenas descontinuidades entre blocos são suavizadas, enquanto as bordas fortes da cena, que apresentam grande diferença de intensidade, são preservadas.
+
+\textbf{\textit{Non-local means} (ruído).} O filtro \textit{non-local means} \citep{Buades2005NLM} substitui cada pixel por uma média ponderada de pixels cujas vizinhanças são semelhantes à sua, mesmo que estejam distantes na imagem. A intensidade da filtragem é controlada pelo parâmetro $h = \kappa\,\hat{\sigma}$, proporcional ao ruído estimado pelo detector, de modo que imagens mais ruidosas recebem filtragem mais forte.
+
+\textbf{Máscara de nitidez (borramento).} O aguçamento é realizado pela técnica de máscara de nitidez (\textit{unsharp masking}), que soma à imagem uma fração de seus detalhes de alta frequência:
+\begin{equation}
+\hat{f} = g + \alpha\,\left(g - G_{s} * g\right),
+\end{equation}
+em que $G_{s}$ é um filtro gaussiano de desvio padrão $s$ e $\alpha$ controla a intensidade do realce.
+
+\textbf{Ordem de aplicação.} As restaurações seguem sempre a ordem iluminação, blocos, ruído e borramento, e as medidas são recalculadas após cada etapa. A correção de iluminação vem primeiro porque o clareamento altera a escala do ruído e dos detalhes, o que modificaria as demais medidas. A remoção de ruído e de artefatos de bloco precede o aguçamento porque a máscara de nitidez amplifica altas frequências e, aplicada antes, amplificaria também o ruído e as fronteiras dos blocos. Pelo mesmo motivo, a nitidez é medida só depois da filtragem, já que o ruído aumenta artificialmente a variância do Laplaciano. O Algoritmo~\ref{alg:pipeline} resume o procedimento, e a Tabela~\ref{tab:parametros} reúne os parâmetros utilizados.
+
+\begin{algorithm}[!ht]
+\caption{Pipeline de legendagem com restauração adaptativa}
+\label{alg:pipeline}
+\begin{algorithmic}[1]
+\Require imagem $g$, modelo de legendas $C$, limiares $\tau_{\mu}, \tau_B, \tau_{\sigma}, \tau_L$
+\Ensure legenda $c$
+\State $\hat{f} \gets g$
+\If{$\mu(\hat{f}) < \tau_{\mu}$} \State $\hat{f} \gets$ \Call{CorrecaoGama}{$\hat{f}$} \EndIf
+\If{$B(\hat{f}) > \tau_B$} \State $\hat{f} \gets$ \Call{FiltroBilateral}{$\hat{f}$} \EndIf
+\If{$\hat{\sigma}(\hat{f}) > \tau_{\sigma}$} \State $\hat{f} \gets$ \Call{NonLocalMeans}{$\hat{f},\, \kappa\,\hat{\sigma}(\hat{f})$} \EndIf
+\If{$V_L(\hat{f}) < \tau_L$} \State $\hat{f} \gets$ \Call{MascaraNitidez}{$\hat{f}$} \EndIf
+\State $c \gets C(\hat{f})$
+\State \Return $c$
+\end{algorithmic}
+\end{algorithm}
+
+\begin{table}[!ht]
+\centering
+\caption{Parâmetros do módulo de restauração. Intensidades de pixel consideradas no intervalo $[0,255]$ para os filtros bilateral e \textit{non-local means}.}
+\label{tab:parametros}
+\small
+\setstretch{1.0}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|l|l|l|}
+\hline
+\textbf{Etapa} & \textbf{Parâmetro} & \textbf{Valor} \\
+\hline
+Correção gama & expoente mínimo $\gamma_{\min}$ & $0{,}3$ \\
+\hline
+\multirow{2}{*}{Filtro bilateral} & diâmetro da vizinhança & 7 pixels \\
+ & desvios de intensidade e espacial & 40 e 5 \\
+\hline
+\multirow{2}{*}{\textit{Non-local means}} & fator $\kappa$ em $h = \kappa\,\hat{\sigma}$ & $1{,}0$ \\
+ & janelas de comparação e de busca & $7\times7$ e $21\times21$ \\
+\hline
+Máscara de nitidez & desvio $s$ e intensidade $\alpha$ & $2{,}0$ e $1{,}5$ \\
+\hline
+Detector & limiares $\tau_{\mu}, \tau_B, \tau_{\sigma}, \tau_L$ & calibrados (Seção~\ref{sec:experimentos}) \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Módulo de legendagem}
+
+O último módulo recebe a imagem restaurada e produz a legenda. Foram escolhidos três modelos com pesos públicos, que representam diferentes linhas identificadas na revisão e têm tamanho compatível com uma GPU de uso pessoal: o \textbf{BLIP} \citep{Li2022BLIP}, representante do pré-treinamento com filtragem de dados; o \textbf{GIT} \citep{Wang2022GIT}, representante das arquiteturas mínimas treinadas apenas para gerar texto; e o \textbf{Florence-2} \citep{Xiao2024Florence2}, representante dos modelos visuais gerais instruídos por \textit{prompts}. Os três são utilizados sem nenhum ajuste de pesos, e a decodificação é feita de forma determinística, para que diferenças nas legendas possam ser atribuídas apenas às diferenças na imagem de entrada.
+
+\subsection{Discussão do modelo}
+
+A principal vantagem da proposta é o baixo custo: nenhuma rede neural é treinada, as medidas do detector são calculadas em tempo linear e as restaurações são aplicadas apenas quando necessárias, o que deve preservar as imagens limpas. Como desvantagens, o detector baseado em limiares pode falhar em imagens naturalmente escuras ou com pouca textura, e as técnicas de restauração clássicas podem introduzir artefatos próprios, como halos ao redor das bordas na máscara de nitidez ou perda de texturas finas no \textit{non-local means}. Esses efeitos são investigados nos experimentos, que avaliam o pipeline tanto em imagens degradadas quanto em imagens limpas, para verificar se a restauração não prejudica os casos em que não há degradação.
