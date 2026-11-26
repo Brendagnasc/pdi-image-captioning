@@ -1,0 +1,146 @@
+\documentclass[12pt] {article}
+\usepackage[margin=1in]{geometry} %one inch margins
+\renewcommand{\baselinestretch}{1.5} %double space, safe for fancy headers
+
+
+\usepackage{pslatex} %Times font
+\usepackage{apacite} %apa citation style
+\bibliographystyle{apacite}
+%\usepackage[pdfborder={0 0 0}]{hyperref}%for hyperlinks without ugly boxes
+\usepackage{graphicx} %for figures
+\usepackage{enumerate} %for lists
+\usepackage{fancyhdr} %header
+\usepackage[utf8]{inputenc}
+\usepackage{natbib}
+\usepackage{comment}
+\usepackage[english,brazil]{babel}
+\usepackage[T1]{fontenc}
+\usepackage{indentfirst}
+\usepackage{setspace}
+\usepackage[breaklinks,colorlinks,bookmarks]{hyperref}
+%\usepackage[numbers,sort]{natbib}
+%\usepackage{hypernat}
+\usepackage{psfrag}
+\usepackage{url}
+\usepackage{pict2e}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{subfigure}
+\usepackage{blindtext}
+
+%\pagestyle{fancy}
+%\usepackage[font={small,sf},format=plain,labelfont=bf,up]{caption}
+
+
+%\fancyhf{}
+%\fancyhead[l,lo]{\textit{ Nome do Projeto}} %left top header
+%\fancyhead[r,ro]{\thepage} %right top header
+
+\newcommand{\TITLE}{Geração Automática de Descrições de Imagens:\\ Uma Revisão Bibliográfica de Métodos Baseados em Aprendizado Profundo}
+%\newcommand{\TITLEen}{Human Activity Interpretation from Multimodal Sensor}
+%\newcommand{\AUTHOR}{Guillermo Cámara Chávez}
+
+
+
+
+\begin{document}
+\date \today
+
+\setcounter{page}{1}
+\tolerance=999
+\sloppy
+\thispagestyle{empty}
+
+
+\begin{center}
+\rule{\textwidth}{3pt} \vspace*{0.3cm}
+\vspace*{0.7cm}
+\end{center}
+
+\begin{center}
+  \textsc{
+    %\parbox{15.0cm}{
+      \large Universidade Federal de Ouro Preto \\
+      \large Departamento de Ciência de Computação \\
+      \large Processamento Digital de Imagens \\
+    %}
+  }
+\end{center}
+\vspace{0.25cm}
+\begin{center}
+  \Large \textbf{Projeto de Pesquisa}
+\end{center}
+\vspace{0.25cm}
+\begin{center}
+  \LARGE \textbf{\TITLE}
+\end{center}
+\vspace{0.25cm}
+
+\begin{center}
+\rule{\textwidth}{3pt} \vspace*{0.3cm}
+\vspace*{0.7cm}
+\end{center}
+
+\begin{flushright}
+  \parbox{11.5cm}{\raggedright\large \textbf{Alunos:} \\
+  Brenda Gabrielle Alves Nascimento (24.1.4011) \\[1.5ex]
+  Pedro Henrique Gomes de Campos (24.1.4015) \\[1.5ex]
+  }
+\end{flushright}
+\vfill
+\begin{center}
+  \large Ouro Preto, MG \\
+  Outubro de 2026
+\end{center}
+
+\newpage
+
+% Resumo: será incluído na Parte 2
+%\begin{abstract}
+%\input{abstract}
+%\end{abstract}
+
+
+\thispagestyle{empty}
+
+
+\clearpage
+
+
+\selectlanguage{brazil}
+
+
+
+
+\thispagestyle{empty}
+\bigskip
+%\tableofcontents
+\pagebreak
+%\setcounter{page}{1}
+
+
+\pagestyle{plain}
+\setcounter{page}{1}
+\pagenumbering{arabic}
+
+
+\section{Introdução}
+\input{introducao}
+
+
+\section{Revisão Bibliográfica}
+\input{estadoArte}
+
+% Seções da Parte 2
+%\section{Metodologia}
+%\input{metodologia}
+
+%\section{Resultados}
+%\input{resultado}
+
+
+
+
+\pagebreak
+\bibliography{minePub} %rename to your .bib file
+\end{document} 

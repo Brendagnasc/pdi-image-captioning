@@ -1,0 +1,34 @@
+# --- LaTeX: arquivos gerados na compilação ---
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.nav
+*.snm
+*.vrb
+texto/main.pdf
+slides/*.pdf
+
+# --- Python ---
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# --- Dados e modelos (pesados, baixados pelo código) ---
+dados/
+*.pt
+*.bin
+*.safetensors
+
+# --- Sistema ---
+.DS_Store
+Thumbs.db
