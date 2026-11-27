@@ -4,3 +4,6 @@ numpy
 opencv-python-headless
 pillow
 matplotlib
+torch>=2.6
+transformers>=5.0
+pycocoevalcap
