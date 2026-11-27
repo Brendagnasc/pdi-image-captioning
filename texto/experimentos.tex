@@ -49,6 +49,71 @@ Baixa iluminação & $g = a\,f^{\gamma}$ & $a = 0{,}5$, \; $\gamma = 2{,}0$ \\
 
 \textbf{Ambiente.} Os experimentos foram implementados em Python, com PyTorch e \textit{Transformers} para os modelos de legendas e OpenCV e NumPy para o detector e as restaurações. A geração das legendas foi executada em uma GPU \textcolor{red}{[MODELO DA GPU]}, e o módulo de restauração, em CPU.
 
-\subsection{Resultados}
+\subsection{Avaliação do detector}
 
-\textit{Em desenvolvimento: subseções escritas a partir dos resultados do experimento.}
+A Tabela~\ref{tab:limiares} apresenta os limiares obtidos na calibração, e a Tabela~\ref{tab:detector} mostra o comportamento do detector nas 500 imagens de avaliação, que não participaram da escolha dos limiares. Cada degradação foi identificada pela etapa correta em pelo menos 97,8\% das imagens, e as etapas de filtro bilateral e de máscara de nitidez não foram acionadas indevidamente em nenhuma condição.
+
+\input{tabelas/tab_limiares}
+\input{tabelas/tab_detector}
+
+O principal tipo de falso positivo ocorreu na correção gama, acionada em cerca de 5\% das imagens de todas as condições. Esse valor se repete inclusive nas imagens originais, o que indica que se trata de fotografias naturalmente escuras, como cenas noturnas e ambientes internos com pouca luz, e não de um efeito das demais degradações. Esse comportamento era esperado, pois o brilho médio não distingue uma cena escura de uma imagem subexposta. Ainda assim, o pipeline preservou as imagens limpas: as legendas das versões original e original com restauração foram idênticas em 95,6\%, 94,0\% e 96,2\% das imagens para BLIP, GIT e Florence-2, respectivamente, e a variação do CIDEr entre essas duas condições não passou de 0,005 em nenhum modelo.
+
+\subsection{Desempenho nas imagens originais}
+
+A Tabela~\ref{tab:original} apresenta o desempenho dos três modelos nas imagens sem degradação. O Florence-2 obteve os melhores valores em todas as métricas, com CIDEr de 1,543 e CLIPScore de 0,769, seguido de perto pelo GIT, com 1,413 e 0,762. O BLIP ficou abaixo dos demais, com CIDEr de 1,057. Em custo, a ordem se inverte em parte: o GIT foi o mais rápido, com 35,9~ms por imagem, enquanto o Florence-2 levou 317,0~ms, quase nove vezes mais. Esses resultados são coerentes com a revisão: o GIT, com arquitetura reduzida a um codificador e um decodificador, oferece o melhor equilíbrio entre qualidade e custo, enquanto o Florence-2, pré-treinado em uma base muito maior e com mais tarefas, produz legendas melhores a um custo de inferência mais alto.
+
+\input{tabelas/tab_original}
+
+\subsection{Efeito das degradações}
+
+As colunas ``Degradada'' da Tabela~\ref{tab:robustez}, comparadas à Tabela~\ref{tab:original}, mostram que o impacto das degradações depende tanto do tipo de degradação quanto do modelo. O borramento e a compressão JPEG foram as degradações mais prejudiciais: o CIDEr do Florence-2 caiu 19,2\% com borramento e 13,4\% com JPEG, e o do GIT caiu 16,1\% e 25,6\%, respectivamente. A baixa iluminação e o ruído tiveram efeito menor, com quedas entre 2\% e 9\% para GIT e Florence-2.
+
+Do ponto de vista de processamento digital de imagens, essa diferença tem uma interpretação natural. O borramento remove componentes de alta frequência, e a compressão JPEG com qualidade baixa descarta detalhes e introduz bordas artificiais nas fronteiras dos blocos; em ambos os casos, parte da informação estrutural da cena é perdida. Já o escurecimento é uma transformação de intensidade monotônica, que preserva a ordem dos tons e, portanto, as bordas, e o ruído aditivo com $\sigma = 0{,}10$ mantém a estrutura da imagem visível por trás das flutuações.
+
+Um resultado inesperado foi o do BLIP com ruído, cujo CIDEr subiu de 1,057 para 1,131, diferença estatisticamente significativa pelo teste de Wilcoxon ($p < 0{,}001$). Uma possível explicação é o comprimento das legendas: nas imagens originais, o BLIP produz descrições curtas, com 7,2 palavras em média, e, nas imagens ruidosas, passa a produzir descrições um pouco mais longas, com 8,3 palavras, mais próximas do tamanho das legendas de referência. Como o CIDEr favorece legendas com comprimento semelhante ao das referências, essa mudança pode elevar a métrica sem que a descrição seja necessariamente mais fiel. Essa hipótese não foi testada diretamente e fica como observação.
+
+\subsection{Efeito da restauração}
+
+A Figura~\ref{fig:robustez} resume o efeito do pipeline, e a Tabela~\ref{tab:robustez} apresenta os valores e a significância estatística. A restauração melhorou o CIDEr em 8 das 12 combinações de modelo e degradação, com diferença significativa em 5 delas, e melhorou o CLIPScore em 9 das 12, com diferença significativa em 6. O efeito, porém, variou fortemente com o tipo de degradação.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\textwidth]{figuras/robustez.png}
+\caption{CIDEr (acima) e CLIPScore (abaixo) de cada modelo nas imagens degradadas, sem restauração (laranja) e com o pipeline proposto (azul). A linha tracejada indica o desempenho nas imagens originais.}
+\label{fig:robustez}
+\end{figure}
+
+\input{tabelas/tab_robustez}
+
+\textbf{Baixa iluminação.} Foi o caso de maior sucesso. A correção gama adaptativa praticamente eliminou a perda: o GIT passou de 1,297 para 1,403 de CIDEr, recuperando 91\% da queda, e o Florence-2 voltou praticamente ao nível das imagens originais (1,542 contra 1,543). Como o escurecimento aplicado é uma transformação invertível, a correção gama consegue reconstruir boa parte da informação.
+
+\textbf{Borramento.} A máscara de nitidez melhorou significativamente as duas métricas nos três modelos, mas recuperou apenas parte da perda, entre 27\% e 30\% para GIT e Florence-2. Esse comportamento é coerente com a técnica: a máscara de nitidez realça as altas frequências que ainda restam na imagem, mas não consegue recriar os detalhes removidos pelo borramento. A Figura~\ref{fig:exemplo} mostra o caso do conjunto de avaliação em que a restauração mais aumentou o CIDEr médio: na imagem borrada, o GIT descreveu apenas ``the head of a cat'' e o Florence-2 confundiu o banco de madeira com um aquecedor (``radiator''), enquanto, na imagem restaurada, os dois modelos voltaram a descrever um gato sobre um banco.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\textwidth]{figuras/exemplo_legendas.png}
+\caption{Exemplo qualitativo: imagem original, versão borrada e versão restaurada pelo pipeline, com as legendas geradas pelos três modelos.}
+\label{fig:exemplo}
+\end{figure}
+
+\textbf{Compressão JPEG.} O filtro bilateral ajudou principalmente o GIT, o modelo mais afetado por essa degradação, com aumento de 7,8\% no CIDEr. Para o BLIP, a melhora foi pequena e não significativa, e, para o Florence-2, o efeito foi nulo.
+
+\textbf{Ruído.} Foi o único caso em que a restauração piorou os resultados de forma consistente, com quedas significativas de CIDEr nos três modelos, por exemplo de 1,479 para 1,337 no Florence-2. A análise das legendas indica que o filtro \textit{non-local means}, com intensidade proporcional ao ruído estimado, remove também texturas finas, como pelos e superfícies, que os modelos utilizam para reconhecer objetos. Entre os piores casos do GIT, um gato sobre o capô de um carro passou a ser descrito como um cachorro com a cabeça para fora da janela, e um skatista em um túnel passou a ser descrito como uma pessoa pulando com um \textit{frisbee}. Esse resultado mostra que reduzir o ruído, objetivo para o qual o filtro foi projetado, não equivale a preservar a informação semântica de que os modelos precisam. Somado ao fato de que os três modelos já se mostraram relativamente robustos ao ruído, isso sugere que, para essa degradação, a melhor decisão do pipeline seria não restaurar, ou utilizar uma filtragem bem mais suave.
+
+\subsection{Custo computacional}
+
+A Tabela~\ref{tab:custo} apresenta o tempo do módulo de detecção e restauração. Nas imagens originais e nas condições de borramento, JPEG e baixa iluminação, o custo médio ficou entre 8 e 12~ms por imagem, valor inferior ao tempo de geração de legenda do modelo mais rápido. A exceção é o ruído: o \textit{non-local means} elevou o tempo para cerca de 296~ms, comparável à inferência completa do Florence-2. Como essa foi justamente a etapa que prejudicou as legendas, retirá-la ou substituí-la tornaria o pipeline ao mesmo tempo mais rápido e mais eficaz.
+
+\input{tabelas/tab_custo}
+
+\subsection{Análise manual de erros}
+
+\textcolor{red}{[Preencher após a classificação manual da planilha \texttt{resultados/analise\_manual.csv}.]}
+
+\subsection{Discussão}
+
+Retomando as questões de pesquisa apresentadas na introdução: (i) entre os modelos avaliados, o Florence-2 produziu as melhores legendas e o GIT ofereceu o melhor equilíbrio entre qualidade e custo, enquanto o BLIP ficou atrás nos dois critérios; (ii) as degradações que destroem informação estrutural, borramento e compressão JPEG, foram as mais prejudiciais, com quedas de até 25,6\% no CIDEr, enquanto ruído e baixa iluminação tiveram efeito menor; e (iii) a restauração adaptativa recuperou a perda causada pela baixa iluminação quase por completo, recuperou parcialmente as perdas de borramento e de JPEG, com custo de cerca de 10~ms por imagem, e foi prejudicial no caso do ruído.
+
+O resultado mais importante, além dos ganhos obtidos, é que a utilidade de uma técnica de restauração para a geração de legendas não é garantida pela sua qualidade como filtro de imagens. Técnicas que invertem a degradação, como a correção gama, ou que reforçam a estrutura existente, como a máscara de nitidez, foram benéficas, enquanto a filtragem de ruído, que suaviza a imagem, removeu detalhes relevantes. Isso indica que os parâmetros do módulo de restauração deveriam ser escolhidos com base no desempenho das legendas, e não apenas na aparência da imagem restaurada.
+
+Entre as limitações do estudo estão o uso de uma única intensidade para cada degradação, a ausência de degradações combinadas, o número de imagens avaliadas, a tokenização simplificada das métricas e a escolha dos parâmetros de restauração sem ajuste para a tarefa. Além disso, foram avaliados apenas modelos de pequeno porte, e modelos maiores podem apresentar sensibilidades diferentes às degradações.

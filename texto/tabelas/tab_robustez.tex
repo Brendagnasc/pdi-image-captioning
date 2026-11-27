@@ -1,0 +1,28 @@
+\begin{table}[!ht]
+\centering
+\caption{CIDEr e CLIPScore nas imagens degradadas, sem e com o pipeline de restauração. Em negrito, os casos em que a restauração melhorou a métrica; $^{*}$ e $^{**}$ indicam diferença significativa pelo teste de Wilcoxon pareado ($p<0{,}05$ e $p<0{,}01$).}
+\label{tab:robustez}
+\small
+\begin{tabular}{|l|l|c|c|c|c|}
+\hline
+ & & \multicolumn{2}{c|}{\textbf{CIDEr}} & \multicolumn{2}{c|}{\textbf{CLIPScore}} \\
+\textbf{Degradação} & \textbf{Modelo} & \textbf{Degradada} & \textbf{Restaurada} & \textbf{Degradada} & \textbf{Restaurada} \\
+\hline
+\multirow{3}{*}{Ruído} & BLIP & 1,131 & 0,974$^{**}$ & 0,726 & 0,709$^{**}$ \\
+ & GIT & 1,294 & 1,212$^{*}$ & 0,754 & 0,749 \\
+ & Florence-2 & 1,479 & 1,337$^{**}$ & 0,762 & 0,751$^{**}$ \\
+\hline
+\multirow{3}{*}{Borramento} & BLIP & 1,038 & \textbf{1,073}$^{*}$ & 0,720 & \textbf{0,726}$^{**}$ \\
+ & GIT & 1,186 & \textbf{1,253}$^{**}$ & 0,749 & \textbf{0,757}$^{**}$ \\
+ & Florence-2 & 1,246 & \textbf{1,325}$^{**}$ & 0,748 & \textbf{0,759}$^{**}$ \\
+\hline
+\multirow{3}{*}{JPEG} & BLIP & 0,967 & \textbf{1,002} & 0,719 & \textbf{0,722} \\
+ & GIT & 1,052 & \textbf{1,133}$^{**}$ & 0,726 & \textbf{0,738}$^{**}$ \\
+ & Florence-2 & 1,337 & 1,333 & 0,752 & \textbf{0,754} \\
+\hline
+\multirow{3}{*}{Baixa iluminação} & BLIP & 1,060 & \textbf{1,092} & 0,720 & \textbf{0,722} \\
+ & GIT & 1,297 & \textbf{1,403}$^{**}$ & 0,749 & \textbf{0,761}$^{**}$ \\
+ & Florence-2 & 1,506 & \textbf{1,542} & 0,762 & \textbf{0,769}$^{**}$ \\
+\hline
+\end{tabular}
+\end{table}
