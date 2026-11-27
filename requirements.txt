@@ -1,2 +1,6 @@
 requests
 tqdm
+numpy
+opencv-python-headless
+pillow
+matplotlib
