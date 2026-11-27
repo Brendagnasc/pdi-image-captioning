@@ -198,6 +198,11 @@ def main():
 
     f_leg, w_leg = abrir_csv(arq_leg, ["id", "modelo", "condicao", "legenda", "tempo_ms"])
     f_res, w_res = None, None
+    arq_res = PASTA_RESULTADOS / "restauracao.csv"
+    restauradas = set()           # ids que já estão no restauracao.csv (rodando um modelo por vez)
+    if arq_res.exists():
+        with open(arq_res, encoding="utf-8") as f:
+            restauradas = {int(l["id"]) for l in csv.DictReader(f)}
 
     try:
         for item in tqdm(pendentes, unit="img"):
@@ -220,9 +225,10 @@ def main():
             # Só grava quando a imagem inteira terminou: se o programa cair no
             # meio, nenhuma imagem fica pela metade nos arquivos.
             if f_res is None:
-                f_res, w_res = abrir_csv(PASTA_RESULTADOS / "restauracao.csv", list(registros[0]))
+                f_res, w_res = abrir_csv(arq_res, list(registros[0]))
             w_leg.writerows(linhas)
-            w_res.writerows(registros)
+            if item["id"] not in restauradas:
+                w_res.writerows(registros)
             f_leg.flush()
             f_res.flush()
     finally:
