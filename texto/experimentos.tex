@@ -1,2 +1,54 @@
-% Escrita no Passo 10, a partir dos resultados reais dos experimentos.
-\textit{Seção em desenvolvimento.}
+Esta seção descreve o protocolo experimental utilizado para avaliar o pipeline proposto e, em seguida, apresenta e discute os resultados. Todo o código, incluindo a geração das degradações, o detector, a restauração, a geração das legendas e o cálculo das métricas, está disponível no repositório do projeto, e o experimento pode ser reproduzido a partir de uma única semente aleatória.
+
+\subsection{Configuração experimental}
+
+\textbf{Dados.} Foram utilizadas imagens do conjunto de validação de 2017 da base MS COCO \citep{Lin2014COCO}, que contém 5.000 imagens, cada uma acompanhada de cerca de cinco legendas escritas por pessoas. Com uma semente fixa, foram sorteadas 600 imagens, divididas em dois conjuntos disjuntos: 100 imagens de \textbf{calibração}, usadas exclusivamente para escolher os limiares do detector, e 500 imagens de \textbf{avaliação}, usadas para medir a qualidade das legendas. Essa separação garante que o desempenho do detector e do pipeline seja medido em imagens que não influenciaram a escolha de seus parâmetros.
+
+\textbf{Degradações.} Cada imagem foi submetida às quatro degradações descritas na Seção~\ref{sec:modelo}, com os parâmetros da Tabela~\ref{tab:degradacoes}, escolhidos para produzir uma perda de qualidade claramente perceptível, mas sem impedir o reconhecimento da cena por uma pessoa. A Figura~\ref{fig:degradacoes} mostra um exemplo. No caso do ruído, a semente do gerador aleatório é o identificador da imagem, de modo que todos os modelos recebem exatamente a mesma imagem ruidosa.
+
+\begin{table}[!ht]
+\centering
+\caption{Parâmetros das degradações, com intensidades de pixel normalizadas em $[0,1]$.}
+\label{tab:degradacoes}
+\small
+\setstretch{1.0}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|l|l|l|}
+\hline
+\textbf{Degradação} & \textbf{Modelo} & \textbf{Parâmetro} \\
+\hline
+Ruído & $g = f + \eta$, \; $\eta \sim \mathcal{N}(0,\sigma^2)$ & $\sigma = 0{,}10$ \\
+\hline
+Borramento & $g = G_{\sigma} * f$ & $\sigma = 3$ pixels \\
+\hline
+Compressão JPEG & codificação com perdas & qualidade 10 \\
+\hline
+Baixa iluminação & $g = a\,f^{\gamma}$ & $a = 0{,}5$, \; $\gamma = 2{,}0$ \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\textwidth]{figuras/degradacoes_exemplo.png}
+\caption{Exemplo das quatro degradações aplicadas a uma imagem do conjunto de avaliação.}
+\label{fig:degradacoes}
+\end{figure}
+
+\textbf{Condições avaliadas.} Para cada imagem de avaliação, foram geradas dez versões: a imagem original e as quatro versões degradadas, cada uma \textbf{sem} e \textbf{com} o pipeline de restauração. A condição ``original com restauração'' é importante para verificar se o pipeline preserva as imagens que não precisam de tratamento, já que um falso positivo do detector poderia prejudicar uma imagem limpa.
+
+\textbf{Modelos de legendas.} Foram utilizados os pesos públicos do BLIP (\texttt{Salesforce/blip-image-captioning-base}), do GIT (\texttt{microsoft/git-base-coco}) e do Florence-2 (\texttt{florence-community/Florence-2-base-ft}, com a instrução \texttt{<CAPTION>}), todos disponíveis na biblioteca \textit{Transformers}. Os três modelos utilizados foram ajustados para a tarefa de descrição de imagens, o que torna a comparação mais equilibrada. A geração foi feita por decodificação gulosa, com no máximo 30 \textit{tokens}, sem nenhum ajuste de pesos.
+
+\textbf{Calibração do detector.} Os limiares foram escolhidos no conjunto de calibração, a partir das versões original e degradadas de cada imagem, seguindo a mesma ordem do pipeline: em cada etapa, mede-se a característica correspondente em todas as versões, escolhe-se o limiar que maximiza a acurácia balanceada entre as versões que possuem aquela degradação e as demais, e aplica-se a restauração nas versões detectadas antes de passar à etapa seguinte. A acurácia balanceada, média entre a taxa de acerto nos casos positivos e nos negativos, foi adotada porque, em cada etapa, apenas uma em cada cinco versões possui a degradação procurada.
+
+\textbf{Métricas.} A qualidade das legendas foi medida por três métricas baseadas em referências, que comparam a legenda gerada com as legendas humanas da base: BLEU-4 \citep{Papineni2002BLEU}, que conta sequências de até quatro palavras em comum; ROUGE-L \citep{Lin2004ROUGE}, baseada na maior subsequência comum; e CIDEr \citep{Vedantam2015CIDEr}, que pondera as palavras pela sua raridade no conjunto de referências e é a métrica mais utilizada em \textit{image captioning}. As legendas foram tokenizadas de forma simplificada, convertendo o texto para minúsculas e removendo a pontuação; por isso, os valores absolutos não são diretamente comparáveis aos relatados nos artigos originais, mas a comparação entre modelos e condições permanece justa. Além disso, foi utilizado o CLIPScore \citep{Hessel2021CLIPScore}, calculado com o CLIP ViT-B/32 \citep{Radford2021CLIP}, que mede a compatibilidade entre a legenda e a imagem sem usar referências. O CLIPScore é sempre calculado em relação à \textbf{imagem original}, e não à versão degradada, pois o interesse é saber se a legenda descreve corretamente a cena real.
+
+\textbf{Significância estatística.} Para cada modelo e degradação, a diferença entre as versões sem e com restauração foi avaliada pelo teste de postos sinalizados de Wilcoxon \citep{Wilcoxon1945}, aplicado de forma pareada aos valores de CIDEr e CLIPScore de cada imagem. O teste é não paramétrico e, portanto, não exige que as diferenças sigam uma distribuição normal.
+
+\textbf{Custo computacional e análise de erros.} Foram registrados o tempo médio de geração de legenda por imagem, para cada modelo, e o tempo do módulo de detecção e restauração. Para complementar as métricas automáticas, foram sorteados 20 pares de imagem e degradação, e as legendas dos três modelos nas versões original, degradada e restaurada foram classificadas manualmente nas categorias: correta, objeto inexistente (alucinação), objeto trocado, atributo incorreto, ação ou relação incorreta e omissão do elemento principal.
+
+\textbf{Ambiente.} Os experimentos foram implementados em Python, com PyTorch e \textit{Transformers} para os modelos de legendas e OpenCV e NumPy para o detector e as restaurações. A geração das legendas foi executada em uma GPU \textcolor{red}{[MODELO DA GPU]}, e o módulo de restauração, em CPU.
+
+\subsection{Resultados}
+
+\textit{Em desenvolvimento: subseções escritas a partir dos resultados do experimento.}

@@ -8,7 +8,7 @@ baixa iluminação.
 Convenção usada em todo o código: uma imagem é um array NumPy float32
 com formato (altura, largura, 3), canais RGB e valores entre 0 e 1.
 
-Uso (gera a figura de exemplo para o texto e os slides):
+Uso (gera texto/figuras/degradacoes_exemplo.png, para o texto e os slides):
     python codigo/degradacoes.py --exemplo
     python codigo/degradacoes.py --exemplo --imagem caminho/da/foto.jpg
 """
@@ -152,7 +152,7 @@ def main():
         sub = json.loads((RAIZ / "dados" / "subconjunto.json").read_text(encoding="utf-8"))
         caminho = RAIZ / sub["pasta_imagens"] / sub["avaliacao"][0]["arquivo"]
 
-    figura_exemplo(caminho, RAIZ / "resultados" / "figuras" / "degradacoes_exemplo.png")
+    figura_exemplo(caminho, RAIZ / "texto" / "figuras" / "degradacoes_exemplo.png")
 
 
 if __name__ == "__main__":
