@@ -1,0 +1,23 @@
+\begin{table}[!ht]
+\centering
+\caption{Classificação manual das legendas de 20 pares de imagem e degradação, por versão da imagem e modelo (número de legendas em cada categoria).}
+\label{tab:erros}
+\small
+\begin{tabular}{|l|l|c|c|c|c|c|c|}
+\hline
+\textbf{Versão} & \textbf{Modelo} & \textbf{Correta} & \textbf{Alucin.} & \textbf{Obj. trocado} & \textbf{Atributo} & \textbf{Relação} & \textbf{Omissão} \\
+\hline
+\multirow{3}{*}{Original} & BLIP & 12 & 1 & 1 & 1 & 1 & 4 \\
+ & GIT & 18 & 0 & 0 & 1 & 1 & 0 \\
+ & Florence-2 & 18 & 0 & 0 & 1 & 1 & 0 \\
+\hline
+\multirow{3}{*}{Degradada} & BLIP & 12 & 1 & 2 & 2 & 1 & 2 \\
+ & GIT & 16 & 0 & 2 & 0 & 0 & 2 \\
+ & Florence-2 & 16 & 1 & 2 & 1 & 0 & 0 \\
+\hline
+\multirow{3}{*}{Restaurada} & BLIP & 13 & 1 & 2 & 1 & 0 & 3 \\
+ & GIT & 15 & 0 & 0 & 1 & 2 & 2 \\
+ & Florence-2 & 17 & 0 & 3 & 0 & 0 & 0 \\
+\hline
+\end{tabular}
+\end{table}
