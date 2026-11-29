@@ -1,181 +1,181 @@
 id,degradacao,modelo,versao,legenda,referencia,erro
-383842,ruido,blip,original,a woman in a white jacket,"A lady hold a game controller, pointed towards a laptop.",
-383842,ruido,blip,degradada,a woman playing a video game,"A lady hold a game controller, pointed towards a laptop.",
-383842,ruido,blip,restaurada,a woman in a white jacket,"A lady hold a game controller, pointed towards a laptop.",
-383842,ruido,git,original,a woman playing a video game with a wii controller.,"A lady hold a game controller, pointed towards a laptop.",
-383842,ruido,git,degradada,a woman holding a wii remote in her hand.,"A lady hold a game controller, pointed towards a laptop.",
-383842,ruido,git,restaurada,a woman holding a wii remote in her hand.,"A lady hold a game controller, pointed towards a laptop.",
-383842,ruido,florence2,original,A woman playing a game with a Nintendo Wii controller.,"A lady hold a game controller, pointed towards a laptop.",
-383842,ruido,florence2,degradada,A woman playing a game with a Nintendo Wii controller.,"A lady hold a game controller, pointed towards a laptop.",
-383842,ruido,florence2,restaurada,A woman playing a game with a Nintendo Wii controller.,"A lady hold a game controller, pointed towards a laptop.",
-9448,jpeg,blip,original,a little girl holding an umbrella,A little girl holds up a big blue umbrella.,
-9448,jpeg,blip,degradada,a little girl holding an umbrella,A little girl holds up a big blue umbrella.,
-9448,jpeg,blip,restaurada,a little girl holding an umbrella,A little girl holds up a big blue umbrella.,
-9448,jpeg,git,original,a little girl holding a blue umbrella over her head.,A little girl holds up a big blue umbrella.,
-9448,jpeg,git,degradada,a young girl holding an umbrella,A little girl holds up a big blue umbrella.,
-9448,jpeg,git,restaurada,a young girl holding a blue umbrella.,A little girl holds up a big blue umbrella.,
-9448,jpeg,florence2,original,A little girl holding a blue umbrella over her head.,A little girl holds up a big blue umbrella.,
-9448,jpeg,florence2,degradada,A little girl holding a blue umbrella in her hands.,A little girl holds up a big blue umbrella.,
-9448,jpeg,florence2,restaurada,A little girl holding a blue umbrella in her hands.,A little girl holds up a big blue umbrella.,
-149568,borramento,blip,original,a woman walking a dog on a leash,"The man plays on the beach with his two dogs, one of which is a black standard poodle.",
-149568,borramento,blip,degradada,a man walking a dog on a leash,"The man plays on the beach with his two dogs, one of which is a black standard poodle.",
-149568,borramento,blip,restaurada,a woman walking a dog on a leash,"The man plays on the beach with his two dogs, one of which is a black standard poodle.",
-149568,borramento,git,original,a dog that is walking on a dirt field.,"The man plays on the beach with his two dogs, one of which is a black standard poodle.",
-149568,borramento,git,degradada,a man and a dog walking on a sandy beach.,"The man plays on the beach with his two dogs, one of which is a black standard poodle.",
-149568,borramento,git,restaurada,a man and a dog walking on a sandy field.,"The man plays on the beach with his two dogs, one of which is a black standard poodle.",
-149568,borramento,florence2,original,A person holding a dog with a frisbee in it's mouth.,"The man plays on the beach with his two dogs, one of which is a black standard poodle.",
-149568,borramento,florence2,degradada,A man walking a dog with a frisbee in his mouth.,"The man plays on the beach with his two dogs, one of which is a black standard poodle.",
-149568,borramento,florence2,restaurada,A man walking a dog with a frisbee in his mouth.,"The man plays on the beach with his two dogs, one of which is a black standard poodle.",
-79031,ruido,blip,original,a woman on a surfboard,A kid on a surboard riding a little wave,
-79031,ruido,blip,degradada,a woman riding a surf board on a wave,A kid on a surboard riding a little wave,
-79031,ruido,blip,restaurada,a woman on a surfboard,A kid on a surboard riding a little wave,
-79031,ruido,git,original,a young girl riding a surfboard in the ocean.,A kid on a surboard riding a little wave,
-79031,ruido,git,degradada,a red surfboard in the water,A kid on a surboard riding a little wave,
-79031,ruido,git,restaurada,a young girl riding a surfboard on a wave.,A kid on a surboard riding a little wave,
-79031,ruido,florence2,original,A man riding a red surfboard on top of a wave.,A kid on a surboard riding a little wave,
-79031,ruido,florence2,degradada,A man riding a surfboard on top of a wave.,A kid on a surboard riding a little wave,
-79031,ruido,florence2,restaurada,A person on a surfboard riding a wave.,A kid on a surboard riding a little wave,
-402346,ruido,blip,original,a bowl of tomatoes and a flower on a table,Tomatoes sit in a black bowl next to a flower.,
-402346,ruido,blip,degradada,a bowl of tomatoes and a flower on a table,Tomatoes sit in a black bowl next to a flower.,
-402346,ruido,blip,restaurada,a bowl of tomatoes and a flower on a table,Tomatoes sit in a black bowl next to a flower.,
-402346,ruido,git,original,a flower in a bowl,Tomatoes sit in a black bowl next to a flower.,
-402346,ruido,git,degradada,a bowl of tomatoes on a table,Tomatoes sit in a black bowl next to a flower.,
-402346,ruido,git,restaurada,a flower in a bowl,Tomatoes sit in a black bowl next to a flower.,
-402346,ruido,florence2,original,A bowl of tomatoes and a flower on a table.,Tomatoes sit in a black bowl next to a flower.,
-402346,ruido,florence2,degradada,A bowl of tomatoes and a flower on a table.,Tomatoes sit in a black bowl next to a flower.,
-402346,ruido,florence2,restaurada,A bowl of tomatoes and a flower on a table.,Tomatoes sit in a black bowl next to a flower.,
-359219,escuro,blip,original,two pizzas on a stove,Two pizzas sitting in pie pans on top of  a stove.,
-359219,escuro,blip,degradada,two pizza pies,Two pizzas sitting in pie pans on top of  a stove.,
-359219,escuro,blip,restaurada,two pizzas on a stove,Two pizzas sitting in pie pans on top of  a stove.,
-359219,escuro,git,original,two pizzas sitting on top of a stove top.,Two pizzas sitting in pie pans on top of  a stove.,
-359219,escuro,git,degradada,two pizzas in tin pans on a table.,Two pizzas sitting in pie pans on top of  a stove.,
-359219,escuro,git,restaurada,two pizzas sitting on top of a stove top.,Two pizzas sitting in pie pans on top of  a stove.,
-359219,escuro,florence2,original,Two pizzas sitting on top of a stove next to a fork and knife.,Two pizzas sitting in pie pans on top of  a stove.,
-359219,escuro,florence2,degradada,Two pizzas sitting on top of a stove next to a fork and knife.,Two pizzas sitting in pie pans on top of  a stove.,
-359219,escuro,florence2,restaurada,Two pizzas sitting on top of a stove next to a fork and knife.,Two pizzas sitting in pie pans on top of  a stove.,
-16249,ruido,blip,original,a man sitting on a bench,A man sitting on top of a bench with a newspaper.,
-16249,ruido,blip,degradada,a man sitting on a bench in a city,A man sitting on top of a bench with a newspaper.,
-16249,ruido,blip,restaurada,a group of people sitting on benches in a city,A man sitting on top of a bench with a newspaper.,
-16249,ruido,git,original,a man reading a newspaper on a bench.,A man sitting on top of a bench with a newspaper.,
-16249,ruido,git,degradada,a group of people sitting on benches reading.,A man sitting on top of a bench with a newspaper.,
-16249,ruido,git,restaurada,a group of people sitting on benches in a building.,A man sitting on top of a bench with a newspaper.,
-16249,ruido,florence2,original,A man sitting on a bench reading a newspaper.,A man sitting on top of a bench with a newspaper.,
-16249,ruido,florence2,degradada,A man sitting on a bench reading a book.,A man sitting on top of a bench with a newspaper.,
-16249,ruido,florence2,restaurada,A man sitting on a bench reading a book.,A man sitting on top of a bench with a newspaper.,
-54605,borramento,blip,original,a woman sitting at a table with a piece of cake,a shake is sitting next to a cake,
-54605,borramento,blip,degradada,a white plate topped with a piece of cake,a shake is sitting next to a cake,
-54605,borramento,blip,restaurada,a white plate topped with a piece of cake,a shake is sitting next to a cake,
-54605,borramento,git,original,a plate with a piece of cake and a drink.,a shake is sitting next to a cake,
-54605,borramento,git,degradada,a dessert with whipped cream and a drink.,a shake is sitting next to a cake,
-54605,borramento,git,restaurada,a plate with a piece of cake and a drink.,a shake is sitting next to a cake,
-54605,borramento,florence2,original,A piece of cake and a chocolate drink on a table.,a shake is sitting next to a cake,
-54605,borramento,florence2,degradada,A piece of cake on a plate next to a drink.,a shake is sitting next to a cake,
-54605,borramento,florence2,restaurada,A piece of cake on a plate next to a drink.,a shake is sitting next to a cake,
-142472,ruido,blip,original,a street with cars parked on the side of it,A city filled with lots of vehicles and pedestrian traffic.,
-142472,ruido,blip,degradada,a street scene with a bus and a bus,A city filled with lots of vehicles and pedestrian traffic.,
-142472,ruido,blip,restaurada,a street scene with a car parked on the side of the road,A city filled with lots of vehicles and pedestrian traffic.,
-142472,ruido,git,original,a city street with a lot of buildings and a man walking by,A city filled with lots of vehicles and pedestrian traffic.,
-142472,ruido,git,degradada,a city street with a lot of shops.,A city filled with lots of vehicles and pedestrian traffic.,
-142472,ruido,git,restaurada,a man walking down a street next to a red car.,A city filled with lots of vehicles and pedestrian traffic.,
-142472,ruido,florence2,original,A street with a red double decker bus and several cars.,A city filled with lots of vehicles and pedestrian traffic.,
-142472,ruido,florence2,degradada,A street with cars parked on the side of it.,A city filled with lots of vehicles and pedestrian traffic.,
-142472,ruido,florence2,restaurada,A street with cars parked on the side of it.,A city filled with lots of vehicles and pedestrian traffic.,
-331604,borramento,blip,original,a man is parading on a surfboard in the ocean,Kite surfer in the air on top of a red board.,
-331604,borramento,blip,degradada,a person is parading on a surf board,Kite surfer in the air on top of a red board.,
-331604,borramento,blip,restaurada,a person on a surf board in the air,Kite surfer in the air on top of a red board.,
-331604,borramento,git,original,a man parasailing in the ocean,Kite surfer in the air on top of a red board.,
-331604,borramento,git,degradada,a man is parasailing in the ocean.,Kite surfer in the air on top of a red board.,
-331604,borramento,git,restaurada,a man is parasailing over the ocean.,Kite surfer in the air on top of a red board.,
-331604,borramento,florence2,original,A man is kiteboarding over the ocean on a clear day.,Kite surfer in the air on top of a red board.,
-331604,borramento,florence2,degradada,A man on a surfboard being pulled by a parachute.,Kite surfer in the air on top of a red board.,
-331604,borramento,florence2,restaurada,A man is kiteboarding over the ocean on a clear day.,Kite surfer in the air on top of a red board.,
-419601,escuro,blip,original,a black and white checkered floor,The shades are partly drawn on this black and white motif room.,
-419601,escuro,blip,degradada,a black and white checkered floor,The shades are partly drawn on this black and white motif room.,
-419601,escuro,blip,restaurada,a black and white floor,The shades are partly drawn on this black and white motif room.,
-419601,escuro,git,original,a living room with a black couch and white chairs.,The shades are partly drawn on this black and white motif room.,
-419601,escuro,git,degradada,a living room with a couch and a table,The shades are partly drawn on this black and white motif room.,
-419601,escuro,git,restaurada,a living room with a black couch and white chairs.,The shades are partly drawn on this black and white motif room.,
-419601,escuro,florence2,original,A living room with a black couch and a white couch.,The shades are partly drawn on this black and white motif room.,
-419601,escuro,florence2,degradada,"A living room with a couch, ottoman and a piano.",The shades are partly drawn on this black and white motif room.,
-419601,escuro,florence2,restaurada,A living room with a black couch and a white and black checkered floor.,The shades are partly drawn on this black and white motif room.,
-128654,escuro,blip,original,a man in the air,Man in mid air reaching between his legs to reach a frisbee.,
-128654,escuro,blip,degradada,a man in the air,Man in mid air reaching between his legs to reach a frisbee.,
-128654,escuro,blip,restaurada,a man in the air,Man in mid air reaching between his legs to reach a frisbee.,
-128654,escuro,git,original,a man jumping in the air with a frisbee.,Man in mid air reaching between his legs to reach a frisbee.,
-128654,escuro,git,degradada,a man jumping in the air with a frisbee.,Man in mid air reaching between his legs to reach a frisbee.,
-128654,escuro,git,restaurada,a man jumping in the air with a frisbee.,Man in mid air reaching between his legs to reach a frisbee.,
-128654,escuro,florence2,original,A man in the air catching a frisbee.,Man in mid air reaching between his legs to reach a frisbee.,
-128654,escuro,florence2,degradada,A man is jumping in the air to catch a frisbee.,Man in mid air reaching between his legs to reach a frisbee.,
-128654,escuro,florence2,restaurada,A man in the air catching a frisbee.,Man in mid air reaching between his legs to reach a frisbee.,
-355325,jpeg,blip,original,a pizza with meat and cheese on a wooden table,A pile of food sitting on top of a table next to a  glass of wine.,
-355325,jpeg,blip,degradada,a wooden table topped with a pizza and a glass of wine,A pile of food sitting on top of a table next to a  glass of wine.,
-355325,jpeg,blip,restaurada,a wooden table topped with a pizza and a glass of wine,A pile of food sitting on top of a table next to a  glass of wine.,
-355325,jpeg,git,original,a pizza on a wooden table with a glass of wine.,A pile of food sitting on top of a table next to a  glass of wine.,
-355325,jpeg,git,degradada,a pizza on a wooden board,A pile of food sitting on top of a table next to a  glass of wine.,
-355325,jpeg,git,restaurada,a glass of red wine,A pile of food sitting on top of a table next to a  glass of wine.,
-355325,jpeg,florence2,original,A pizza with ham and cheese on a wooden table.,A pile of food sitting on top of a table next to a  glass of wine.,
-355325,jpeg,florence2,degradada,A pizza sitting on top of a wooden cutting board.,A pile of food sitting on top of a table next to a  glass of wine.,
-355325,jpeg,florence2,restaurada,A pizza sitting on top of a wooden cutting board.,A pile of food sitting on top of a table next to a  glass of wine.,
-479596,ruido,blip,original,a bunch of oranges,a bunch of fruit sit on sale for the public,
-479596,ruido,blip,degradada,a bunch of apples,a bunch of fruit sit on sale for the public,
-479596,ruido,blip,restaurada,a bunch of apples,a bunch of fruit sit on sale for the public,
-479596,ruido,git,original,a pile of oranges and apples on a table.,a bunch of fruit sit on sale for the public,
-479596,ruido,git,degradada,a pile of apples,a bunch of fruit sit on sale for the public,
-479596,ruido,git,restaurada,"a display of apples, apples, and other fruits.",a bunch of fruit sit on sale for the public,
-479596,ruido,florence2,original,A display of oranges and apples in baskets.,a bunch of fruit sit on sale for the public,
-479596,ruido,florence2,degradada,A basket full of oranges and apples in a store.,a bunch of fruit sit on sale for the public,
-479596,ruido,florence2,restaurada,A display of fruit with yellow ducks and apples.,a bunch of fruit sit on sale for the public,
-446117,borramento,blip,original,a wooden bench,An orange on the middle of a park bench.,
-446117,borramento,blip,degradada,a orange ball sitting on top of a wooden bench,An orange on the middle of a park bench.,
-446117,borramento,blip,restaurada,an orange ball sitting on a wooden bench,An orange on the middle of a park bench.,
-446117,borramento,git,original,an orange on a wooden bench,An orange on the middle of a park bench.,
-446117,borramento,git,degradada,an orange on a bench,An orange on the middle of a park bench.,
-446117,borramento,git,restaurada,an orange on a bench,An orange on the middle of a park bench.,
-446117,borramento,florence2,original,An orange sitting on top of a wooden bench.,An orange on the middle of a park bench.,
-446117,borramento,florence2,degradada,An orange sitting on top of a wooden table.,An orange on the middle of a park bench.,
-446117,borramento,florence2,restaurada,An orange sitting on a wooden bench.,An orange on the middle of a park bench.,
-412286,escuro,blip,original,a man playing tennis,A man swinging a tennis racquet towards a tennis ball.,
-412286,escuro,blip,degradada,a man playing tennis,A man swinging a tennis racquet towards a tennis ball.,
-412286,escuro,blip,restaurada,a man playing tennis,A man swinging a tennis racquet towards a tennis ball.,
-412286,escuro,git,original,a man swinging a tennis racket at a ball.,A man swinging a tennis racquet towards a tennis ball.,
-412286,escuro,git,degradada,a man is playing tennis on a court.,A man swinging a tennis racquet towards a tennis ball.,
-412286,escuro,git,restaurada,a man swinging a tennis racket at a ball.,A man swinging a tennis racquet towards a tennis ball.,
-412286,escuro,florence2,original,A man hitting a tennis ball with a tennis racquet.,A man swinging a tennis racquet towards a tennis ball.,
-412286,escuro,florence2,degradada,A man is playing tennis on a tennis court.,A man swinging a tennis racquet towards a tennis ball.,
-412286,escuro,florence2,restaurada,A man hitting a tennis ball with a tennis racquet.,A man swinging a tennis racquet towards a tennis ball.,
-205105,jpeg,blip,original,a man is playing tennis on a tennis court,A man holding a tennis racquet on a tennis court.,
-205105,jpeg,blip,degradada,a man playing tennis on a tennis court,A man holding a tennis racquet on a tennis court.,
-205105,jpeg,blip,restaurada,a man playing tennis,A man holding a tennis racquet on a tennis court.,
-205105,jpeg,git,original,a man holding a tennis racquet on a tennis court.,A man holding a tennis racquet on a tennis court.,
-205105,jpeg,git,degradada,a man holding a tennis racket,A man holding a tennis racquet on a tennis court.,
-205105,jpeg,git,restaurada,a man is playing tennis on a court.,A man holding a tennis racquet on a tennis court.,
-205105,jpeg,florence2,original,A man holding a tennis racquet on top of a tennis court.,A man holding a tennis racquet on a tennis court.,
-205105,jpeg,florence2,degradada,A man holding a tennis racquet on top of a tennis court.,A man holding a tennis racquet on a tennis court.,
-205105,jpeg,florence2,restaurada,A man is playing tennis on a tennis court.,A man holding a tennis racquet on a tennis court.,
-89296,borramento,blip,original,a man in a red shirt swinging a baseball bat,A man holding a baseball bat preparing to swing it,
-89296,borramento,blip,degradada,a man in red shirt swinging a baseball bat,A man holding a baseball bat preparing to swing it,
-89296,borramento,blip,restaurada,a man in red shirt swinging a baseball bat,A man holding a baseball bat preparing to swing it,
-89296,borramento,git,original,a man in red and white is swinging a bat,A man holding a baseball bat preparing to swing it,
-89296,borramento,git,degradada,a man swinging a baseball bat on a tennis court.,A man holding a baseball bat preparing to swing it,
-89296,borramento,git,restaurada,a man swinging a baseball bat on a field.,A man holding a baseball bat preparing to swing it,
-89296,borramento,florence2,original,A man in a red uniform swinging a baseball bat.,A man holding a baseball bat preparing to swing it,
-89296,borramento,florence2,degradada,A man in a red shirt swinging a baseball bat.,A man holding a baseball bat preparing to swing it,
-89296,borramento,florence2,restaurada,A man in a red uniform swinging a baseball bat.,A man holding a baseball bat preparing to swing it,
-567825,jpeg,blip,original,a hamburger with meat and cheese on a wooden board,The sandwich is decorated in a very unusual way.,
-567825,jpeg,blip,degradada,a hamburger with meat and cheese on a wooden cutting board,The sandwich is decorated in a very unusual way.,
-567825,jpeg,blip,restaurada,a hamburger with meat and cheese on a wooden board,The sandwich is decorated in a very unusual way.,
-567825,jpeg,git,original,a sandwich with meat and cheese on a wooden table.,The sandwich is decorated in a very unusual way.,
-567825,jpeg,git,degradada,a wine glass with a red wine in it.,The sandwich is decorated in a very unusual way.,
-567825,jpeg,git,restaurada,a glass of red wine,The sandwich is decorated in a very unusual way.,
-567825,jpeg,florence2,original,A sandwich sitting on top of a wooden table.,The sandwich is decorated in a very unusual way.,
-567825,jpeg,florence2,degradada,A sandwich sitting on top of a wooden table.,The sandwich is decorated in a very unusual way.,
-567825,jpeg,florence2,restaurada,A sandwich sitting on top of a wooden table.,The sandwich is decorated in a very unusual way.,
-60052,ruido,blip,original,a woman holding a pair of scissors in her hand,A woman twirling a floral print parasol umbrella.,
-60052,ruido,blip,degradada,a person holding a knife in their hand,A woman twirling a floral print parasol umbrella.,
-60052,ruido,blip,restaurada,a woman is holding a cell in her hand,A woman twirling a floral print parasol umbrella.,
-60052,ruido,git,original,a woman holding a umbrella in her hand.,A woman twirling a floral print parasol umbrella.,
-60052,ruido,git,degradada,a hand holding a stick with a long string.,A woman twirling a floral print parasol umbrella.,
-60052,ruido,git,restaurada,a woman is cutting a piece of fabric.,A woman twirling a floral print parasol umbrella.,
-60052,ruido,florence2,original,A woman holding an umbrella in her right hand.,A woman twirling a floral print parasol umbrella.,
-60052,ruido,florence2,degradada,A person holding a stick in their hand.,A woman twirling a floral print parasol umbrella.,
-60052,ruido,florence2,restaurada,A person holding a toothbrush in their right hand.,A woman twirling a floral print parasol umbrella.,
+383842,ruido,blip,original,a woman in a white jacket,"A lady hold a game controller, pointed towards a laptop.",omissao
+383842,ruido,blip,degradada,a woman playing a video game,"A lady hold a game controller, pointed towards a laptop.",correta
+383842,ruido,blip,restaurada,a woman in a white jacket,"A lady hold a game controller, pointed towards a laptop.",omissao
+383842,ruido,git,original,a woman playing a video game with a wii controller.,"A lady hold a game controller, pointed towards a laptop.",correta
+383842,ruido,git,degradada,a woman holding a wii remote in her hand.,"A lady hold a game controller, pointed towards a laptop.",correta
+383842,ruido,git,restaurada,a woman holding a wii remote in her hand.,"A lady hold a game controller, pointed towards a laptop.",correta
+383842,ruido,florence2,original,A woman playing a game with a Nintendo Wii controller.,"A lady hold a game controller, pointed towards a laptop.",correta
+383842,ruido,florence2,degradada,A woman playing a game with a Nintendo Wii controller.,"A lady hold a game controller, pointed towards a laptop.",correta
+383842,ruido,florence2,restaurada,A woman playing a game with a Nintendo Wii controller.,"A lady hold a game controller, pointed towards a laptop.",correta
+9448,jpeg,blip,original,a little girl holding an umbrella,A little girl holds up a big blue umbrella.,correta
+9448,jpeg,blip,degradada,a little girl holding an umbrella,A little girl holds up a big blue umbrella.,correta
+9448,jpeg,blip,restaurada,a little girl holding an umbrella,A little girl holds up a big blue umbrella.,correta
+9448,jpeg,git,original,a little girl holding a blue umbrella over her head.,A little girl holds up a big blue umbrella.,correta
+9448,jpeg,git,degradada,a young girl holding an umbrella,A little girl holds up a big blue umbrella.,correta
+9448,jpeg,git,restaurada,a young girl holding a blue umbrella.,A little girl holds up a big blue umbrella.,correta
+9448,jpeg,florence2,original,A little girl holding a blue umbrella over her head.,A little girl holds up a big blue umbrella.,correta
+9448,jpeg,florence2,degradada,A little girl holding a blue umbrella in her hands.,A little girl holds up a big blue umbrella.,correta
+9448,jpeg,florence2,restaurada,A little girl holding a blue umbrella in her hands.,A little girl holds up a big blue umbrella.,correta
+149568,borramento,blip,original,a woman walking a dog on a leash,"The man plays on the beach with his two dogs, one of which is a black standard poodle.",alucinacao
+149568,borramento,blip,degradada,a man walking a dog on a leash,"The man plays on the beach with his two dogs, one of which is a black standard poodle.",alucinacao
+149568,borramento,blip,restaurada,a woman walking a dog on a leash,"The man plays on the beach with his two dogs, one of which is a black standard poodle.",alucinacao
+149568,borramento,git,original,a dog that is walking on a dirt field.,"The man plays on the beach with his two dogs, one of which is a black standard poodle.",correta
+149568,borramento,git,degradada,a man and a dog walking on a sandy beach.,"The man plays on the beach with his two dogs, one of which is a black standard poodle.",correta
+149568,borramento,git,restaurada,a man and a dog walking on a sandy field.,"The man plays on the beach with his two dogs, one of which is a black standard poodle.",correta
+149568,borramento,florence2,original,A person holding a dog with a frisbee in it's mouth.,"The man plays on the beach with his two dogs, one of which is a black standard poodle.",relacao
+149568,borramento,florence2,degradada,A man walking a dog with a frisbee in his mouth.,"The man plays on the beach with his two dogs, one of which is a black standard poodle.",correta
+149568,borramento,florence2,restaurada,A man walking a dog with a frisbee in his mouth.,"The man plays on the beach with his two dogs, one of which is a black standard poodle.",correta
+79031,ruido,blip,original,a woman on a surfboard,A kid on a surboard riding a little wave,atributo
+79031,ruido,blip,degradada,a woman riding a surf board on a wave,A kid on a surboard riding a little wave,atributo
+79031,ruido,blip,restaurada,a woman on a surfboard,A kid on a surboard riding a little wave,atributo
+79031,ruido,git,original,a young girl riding a surfboard in the ocean.,A kid on a surboard riding a little wave,atributo
+79031,ruido,git,degradada,a red surfboard in the water,A kid on a surboard riding a little wave,omissao
+79031,ruido,git,restaurada,a young girl riding a surfboard on a wave.,A kid on a surboard riding a little wave,atributo
+79031,ruido,florence2,original,A man riding a red surfboard on top of a wave.,A kid on a surboard riding a little wave,atributo
+79031,ruido,florence2,degradada,A man riding a surfboard on top of a wave.,A kid on a surboard riding a little wave,atributo
+79031,ruido,florence2,restaurada,A person on a surfboard riding a wave.,A kid on a surboard riding a little wave,correta
+402346,ruido,blip,original,a bowl of tomatoes and a flower on a table,Tomatoes sit in a black bowl next to a flower.,correta
+402346,ruido,blip,degradada,a bowl of tomatoes and a flower on a table,Tomatoes sit in a black bowl next to a flower.,correta
+402346,ruido,blip,restaurada,a bowl of tomatoes and a flower on a table,Tomatoes sit in a black bowl next to a flower.,correta
+402346,ruido,git,original,a flower in a bowl,Tomatoes sit in a black bowl next to a flower.,relacao
+402346,ruido,git,degradada,a bowl of tomatoes on a table,Tomatoes sit in a black bowl next to a flower.,correta
+402346,ruido,git,restaurada,a flower in a bowl,Tomatoes sit in a black bowl next to a flower.,relacao
+402346,ruido,florence2,original,A bowl of tomatoes and a flower on a table.,Tomatoes sit in a black bowl next to a flower.,correta
+402346,ruido,florence2,degradada,A bowl of tomatoes and a flower on a table.,Tomatoes sit in a black bowl next to a flower.,correta
+402346,ruido,florence2,restaurada,A bowl of tomatoes and a flower on a table.,Tomatoes sit in a black bowl next to a flower.,correta
+359219,escuro,blip,original,two pizzas on a stove,Two pizzas sitting in pie pans on top of  a stove.,correta
+359219,escuro,blip,degradada,two pizza pies,Two pizzas sitting in pie pans on top of  a stove.,correta
+359219,escuro,blip,restaurada,two pizzas on a stove,Two pizzas sitting in pie pans on top of  a stove.,correta
+359219,escuro,git,original,two pizzas sitting on top of a stove top.,Two pizzas sitting in pie pans on top of  a stove.,correta
+359219,escuro,git,degradada,two pizzas in tin pans on a table.,Two pizzas sitting in pie pans on top of  a stove.,correta
+359219,escuro,git,restaurada,two pizzas sitting on top of a stove top.,Two pizzas sitting in pie pans on top of  a stove.,correta
+359219,escuro,florence2,original,Two pizzas sitting on top of a stove next to a fork and knife.,Two pizzas sitting in pie pans on top of  a stove.,correta
+359219,escuro,florence2,degradada,Two pizzas sitting on top of a stove next to a fork and knife.,Two pizzas sitting in pie pans on top of  a stove.,correta
+359219,escuro,florence2,restaurada,Two pizzas sitting on top of a stove next to a fork and knife.,Two pizzas sitting in pie pans on top of  a stove.,correta
+16249,ruido,blip,original,a man sitting on a bench,A man sitting on top of a bench with a newspaper.,correta
+16249,ruido,blip,degradada,a man sitting on a bench in a city,A man sitting on top of a bench with a newspaper.,correta
+16249,ruido,blip,restaurada,a group of people sitting on benches in a city,A man sitting on top of a bench with a newspaper.,correta
+16249,ruido,git,original,a man reading a newspaper on a bench.,A man sitting on top of a bench with a newspaper.,correta
+16249,ruido,git,degradada,a group of people sitting on benches reading.,A man sitting on top of a bench with a newspaper.,correta
+16249,ruido,git,restaurada,a group of people sitting on benches in a building.,A man sitting on top of a bench with a newspaper.,correta
+16249,ruido,florence2,original,A man sitting on a bench reading a newspaper.,A man sitting on top of a bench with a newspaper.,correta
+16249,ruido,florence2,degradada,A man sitting on a bench reading a book.,A man sitting on top of a bench with a newspaper.,objeto_trocado
+16249,ruido,florence2,restaurada,A man sitting on a bench reading a book.,A man sitting on top of a bench with a newspaper.,objeto_trocado
+54605,borramento,blip,original,a woman sitting at a table with a piece of cake,a shake is sitting next to a cake,correta
+54605,borramento,blip,degradada,a white plate topped with a piece of cake,a shake is sitting next to a cake,correta
+54605,borramento,blip,restaurada,a white plate topped with a piece of cake,a shake is sitting next to a cake,correta
+54605,borramento,git,original,a plate with a piece of cake and a drink.,a shake is sitting next to a cake,correta
+54605,borramento,git,degradada,a dessert with whipped cream and a drink.,a shake is sitting next to a cake,correta
+54605,borramento,git,restaurada,a plate with a piece of cake and a drink.,a shake is sitting next to a cake,correta
+54605,borramento,florence2,original,A piece of cake and a chocolate drink on a table.,a shake is sitting next to a cake,correta
+54605,borramento,florence2,degradada,A piece of cake on a plate next to a drink.,a shake is sitting next to a cake,correta
+54605,borramento,florence2,restaurada,A piece of cake on a plate next to a drink.,a shake is sitting next to a cake,correta
+142472,ruido,blip,original,a street with cars parked on the side of it,A city filled with lots of vehicles and pedestrian traffic.,correta
+142472,ruido,blip,degradada,a street scene with a bus and a bus,A city filled with lots of vehicles and pedestrian traffic.,atributo
+142472,ruido,blip,restaurada,a street scene with a car parked on the side of the road,A city filled with lots of vehicles and pedestrian traffic.,correta
+142472,ruido,git,original,a city street with a lot of buildings and a man walking by,A city filled with lots of vehicles and pedestrian traffic.,correta
+142472,ruido,git,degradada,a city street with a lot of shops.,A city filled with lots of vehicles and pedestrian traffic.,correta
+142472,ruido,git,restaurada,a man walking down a street next to a red car.,A city filled with lots of vehicles and pedestrian traffic.,correta
+142472,ruido,florence2,original,A street with a red double decker bus and several cars.,A city filled with lots of vehicles and pedestrian traffic.,correta
+142472,ruido,florence2,degradada,A street with cars parked on the side of it.,A city filled with lots of vehicles and pedestrian traffic.,correta
+142472,ruido,florence2,restaurada,A street with cars parked on the side of it.,A city filled with lots of vehicles and pedestrian traffic.,correta
+331604,borramento,blip,original,a man is parading on a surfboard in the ocean,Kite surfer in the air on top of a red board.,relacao
+331604,borramento,blip,degradada,a person is parading on a surf board,Kite surfer in the air on top of a red board.,relacao
+331604,borramento,blip,restaurada,a person on a surf board in the air,Kite surfer in the air on top of a red board.,correta
+331604,borramento,git,original,a man parasailing in the ocean,Kite surfer in the air on top of a red board.,correta
+331604,borramento,git,degradada,a man is parasailing in the ocean.,Kite surfer in the air on top of a red board.,correta
+331604,borramento,git,restaurada,a man is parasailing over the ocean.,Kite surfer in the air on top of a red board.,correta
+331604,borramento,florence2,original,A man is kiteboarding over the ocean on a clear day.,Kite surfer in the air on top of a red board.,correta
+331604,borramento,florence2,degradada,A man on a surfboard being pulled by a parachute.,Kite surfer in the air on top of a red board.,correta
+331604,borramento,florence2,restaurada,A man is kiteboarding over the ocean on a clear day.,Kite surfer in the air on top of a red board.,correta
+419601,escuro,blip,original,a black and white checkered floor,The shades are partly drawn on this black and white motif room.,omissao
+419601,escuro,blip,degradada,a black and white checkered floor,The shades are partly drawn on this black and white motif room.,omissao
+419601,escuro,blip,restaurada,a black and white floor,The shades are partly drawn on this black and white motif room.,omissao
+419601,escuro,git,original,a living room with a black couch and white chairs.,The shades are partly drawn on this black and white motif room.,correta
+419601,escuro,git,degradada,a living room with a couch and a table,The shades are partly drawn on this black and white motif room.,correta
+419601,escuro,git,restaurada,a living room with a black couch and white chairs.,The shades are partly drawn on this black and white motif room.,correta
+419601,escuro,florence2,original,A living room with a black couch and a white couch.,The shades are partly drawn on this black and white motif room.,correta
+419601,escuro,florence2,degradada,"A living room with a couch, ottoman and a piano.",The shades are partly drawn on this black and white motif room.,alucinacao
+419601,escuro,florence2,restaurada,A living room with a black couch and a white and black checkered floor.,The shades are partly drawn on this black and white motif room.,correta
+128654,escuro,blip,original,a man in the air,Man in mid air reaching between his legs to reach a frisbee.,omissao
+128654,escuro,blip,degradada,a man in the air,Man in mid air reaching between his legs to reach a frisbee.,omissao
+128654,escuro,blip,restaurada,a man in the air,Man in mid air reaching between his legs to reach a frisbee.,omissao
+128654,escuro,git,original,a man jumping in the air with a frisbee.,Man in mid air reaching between his legs to reach a frisbee.,correta
+128654,escuro,git,degradada,a man jumping in the air with a frisbee.,Man in mid air reaching between his legs to reach a frisbee.,correta
+128654,escuro,git,restaurada,a man jumping in the air with a frisbee.,Man in mid air reaching between his legs to reach a frisbee.,correta
+128654,escuro,florence2,original,A man in the air catching a frisbee.,Man in mid air reaching between his legs to reach a frisbee.,correta
+128654,escuro,florence2,degradada,A man is jumping in the air to catch a frisbee.,Man in mid air reaching between his legs to reach a frisbee.,correta
+128654,escuro,florence2,restaurada,A man in the air catching a frisbee.,Man in mid air reaching between his legs to reach a frisbee.,correta
+355325,jpeg,blip,original,a pizza with meat and cheese on a wooden table,A pile of food sitting on top of a table next to a  glass of wine.,correta
+355325,jpeg,blip,degradada,a wooden table topped with a pizza and a glass of wine,A pile of food sitting on top of a table next to a  glass of wine.,correta
+355325,jpeg,blip,restaurada,a wooden table topped with a pizza and a glass of wine,A pile of food sitting on top of a table next to a  glass of wine.,correta
+355325,jpeg,git,original,a pizza on a wooden table with a glass of wine.,A pile of food sitting on top of a table next to a  glass of wine.,correta
+355325,jpeg,git,degradada,a pizza on a wooden board,A pile of food sitting on top of a table next to a  glass of wine.,correta
+355325,jpeg,git,restaurada,a glass of red wine,A pile of food sitting on top of a table next to a  glass of wine.,omissao
+355325,jpeg,florence2,original,A pizza with ham and cheese on a wooden table.,A pile of food sitting on top of a table next to a  glass of wine.,correta
+355325,jpeg,florence2,degradada,A pizza sitting on top of a wooden cutting board.,A pile of food sitting on top of a table next to a  glass of wine.,correta
+355325,jpeg,florence2,restaurada,A pizza sitting on top of a wooden cutting board.,A pile of food sitting on top of a table next to a  glass of wine.,correta
+479596,ruido,blip,original,a bunch of oranges,a bunch of fruit sit on sale for the public,correta
+479596,ruido,blip,degradada,a bunch of apples,a bunch of fruit sit on sale for the public,correta
+479596,ruido,blip,restaurada,a bunch of apples,a bunch of fruit sit on sale for the public,correta
+479596,ruido,git,original,a pile of oranges and apples on a table.,a bunch of fruit sit on sale for the public,correta
+479596,ruido,git,degradada,a pile of apples,a bunch of fruit sit on sale for the public,correta
+479596,ruido,git,restaurada,"a display of apples, apples, and other fruits.",a bunch of fruit sit on sale for the public,correta
+479596,ruido,florence2,original,A display of oranges and apples in baskets.,a bunch of fruit sit on sale for the public,correta
+479596,ruido,florence2,degradada,A basket full of oranges and apples in a store.,a bunch of fruit sit on sale for the public,correta
+479596,ruido,florence2,restaurada,A display of fruit with yellow ducks and apples.,a bunch of fruit sit on sale for the public,objeto_trocado
+446117,borramento,blip,original,a wooden bench,An orange on the middle of a park bench.,omissao
+446117,borramento,blip,degradada,a orange ball sitting on top of a wooden bench,An orange on the middle of a park bench.,objeto_trocado
+446117,borramento,blip,restaurada,an orange ball sitting on a wooden bench,An orange on the middle of a park bench.,objeto_trocado
+446117,borramento,git,original,an orange on a wooden bench,An orange on the middle of a park bench.,correta
+446117,borramento,git,degradada,an orange on a bench,An orange on the middle of a park bench.,correta
+446117,borramento,git,restaurada,an orange on a bench,An orange on the middle of a park bench.,correta
+446117,borramento,florence2,original,An orange sitting on top of a wooden bench.,An orange on the middle of a park bench.,correta
+446117,borramento,florence2,degradada,An orange sitting on top of a wooden table.,An orange on the middle of a park bench.,correta
+446117,borramento,florence2,restaurada,An orange sitting on a wooden bench.,An orange on the middle of a park bench.,correta
+412286,escuro,blip,original,a man playing tennis,A man swinging a tennis racquet towards a tennis ball.,correta
+412286,escuro,blip,degradada,a man playing tennis,A man swinging a tennis racquet towards a tennis ball.,correta
+412286,escuro,blip,restaurada,a man playing tennis,A man swinging a tennis racquet towards a tennis ball.,correta
+412286,escuro,git,original,a man swinging a tennis racket at a ball.,A man swinging a tennis racquet towards a tennis ball.,correta
+412286,escuro,git,degradada,a man is playing tennis on a court.,A man swinging a tennis racquet towards a tennis ball.,correta
+412286,escuro,git,restaurada,a man swinging a tennis racket at a ball.,A man swinging a tennis racquet towards a tennis ball.,correta
+412286,escuro,florence2,original,A man hitting a tennis ball with a tennis racquet.,A man swinging a tennis racquet towards a tennis ball.,correta
+412286,escuro,florence2,degradada,A man is playing tennis on a tennis court.,A man swinging a tennis racquet towards a tennis ball.,correta
+412286,escuro,florence2,restaurada,A man hitting a tennis ball with a tennis racquet.,A man swinging a tennis racquet towards a tennis ball.,correta
+205105,jpeg,blip,original,a man is playing tennis on a tennis court,A man holding a tennis racquet on a tennis court.,correta
+205105,jpeg,blip,degradada,a man playing tennis on a tennis court,A man holding a tennis racquet on a tennis court.,correta
+205105,jpeg,blip,restaurada,a man playing tennis,A man holding a tennis racquet on a tennis court.,correta
+205105,jpeg,git,original,a man holding a tennis racquet on a tennis court.,A man holding a tennis racquet on a tennis court.,correta
+205105,jpeg,git,degradada,a man holding a tennis racket,A man holding a tennis racquet on a tennis court.,correta
+205105,jpeg,git,restaurada,a man is playing tennis on a court.,A man holding a tennis racquet on a tennis court.,correta
+205105,jpeg,florence2,original,A man holding a tennis racquet on top of a tennis court.,A man holding a tennis racquet on a tennis court.,correta
+205105,jpeg,florence2,degradada,A man holding a tennis racquet on top of a tennis court.,A man holding a tennis racquet on a tennis court.,correta
+205105,jpeg,florence2,restaurada,A man is playing tennis on a tennis court.,A man holding a tennis racquet on a tennis court.,correta
+89296,borramento,blip,original,a man in a red shirt swinging a baseball bat,A man holding a baseball bat preparing to swing it,correta
+89296,borramento,blip,degradada,a man in red shirt swinging a baseball bat,A man holding a baseball bat preparing to swing it,correta
+89296,borramento,blip,restaurada,a man in red shirt swinging a baseball bat,A man holding a baseball bat preparing to swing it,correta
+89296,borramento,git,original,a man in red and white is swinging a bat,A man holding a baseball bat preparing to swing it,correta
+89296,borramento,git,degradada,a man swinging a baseball bat on a tennis court.,A man holding a baseball bat preparing to swing it,objeto_trocado
+89296,borramento,git,restaurada,a man swinging a baseball bat on a field.,A man holding a baseball bat preparing to swing it,correta
+89296,borramento,florence2,original,A man in a red uniform swinging a baseball bat.,A man holding a baseball bat preparing to swing it,correta
+89296,borramento,florence2,degradada,A man in a red shirt swinging a baseball bat.,A man holding a baseball bat preparing to swing it,correta
+89296,borramento,florence2,restaurada,A man in a red uniform swinging a baseball bat.,A man holding a baseball bat preparing to swing it,correta
+567825,jpeg,blip,original,a hamburger with meat and cheese on a wooden board,The sandwich is decorated in a very unusual way.,correta
+567825,jpeg,blip,degradada,a hamburger with meat and cheese on a wooden cutting board,The sandwich is decorated in a very unusual way.,correta
+567825,jpeg,blip,restaurada,a hamburger with meat and cheese on a wooden board,The sandwich is decorated in a very unusual way.,correta
+567825,jpeg,git,original,a sandwich with meat and cheese on a wooden table.,The sandwich is decorated in a very unusual way.,correta
+567825,jpeg,git,degradada,a wine glass with a red wine in it.,The sandwich is decorated in a very unusual way.,omissao
+567825,jpeg,git,restaurada,a glass of red wine,The sandwich is decorated in a very unusual way.,omissao
+567825,jpeg,florence2,original,A sandwich sitting on top of a wooden table.,The sandwich is decorated in a very unusual way.,correta
+567825,jpeg,florence2,degradada,A sandwich sitting on top of a wooden table.,The sandwich is decorated in a very unusual way.,correta
+567825,jpeg,florence2,restaurada,A sandwich sitting on top of a wooden table.,The sandwich is decorated in a very unusual way.,correta
+60052,ruido,blip,original,a woman holding a pair of scissors in her hand,A woman twirling a floral print parasol umbrella.,objeto_trocado
+60052,ruido,blip,degradada,a person holding a knife in their hand,A woman twirling a floral print parasol umbrella.,objeto_trocado
+60052,ruido,blip,restaurada,a woman is holding a cell in her hand,A woman twirling a floral print parasol umbrella.,objeto_trocado
+60052,ruido,git,original,a woman holding a umbrella in her hand.,A woman twirling a floral print parasol umbrella.,correta
+60052,ruido,git,degradada,a hand holding a stick with a long string.,A woman twirling a floral print parasol umbrella.,objeto_trocado
+60052,ruido,git,restaurada,a woman is cutting a piece of fabric.,A woman twirling a floral print parasol umbrella.,relacao
+60052,ruido,florence2,original,A woman holding an umbrella in her right hand.,A woman twirling a floral print parasol umbrella.,correta
+60052,ruido,florence2,degradada,A person holding a stick in their hand.,A woman twirling a floral print parasol umbrella.,objeto_trocado
+60052,ruido,florence2,restaurada,A person holding a toothbrush in their right hand.,A woman twirling a floral print parasol umbrella.,objeto_trocado
