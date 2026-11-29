@@ -14,8 +14,6 @@
 *.nav
 *.snm
 *.vrb
-texto/main.pdf
-slides/*.pdf
 
 # --- Python ---
 __pycache__/
