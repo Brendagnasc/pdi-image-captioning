@@ -1,0 +1,326 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazil]{babel}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+
+\usetheme[progressbar=frametitle,numbering=fraction,block=fill]{metropolis}
+\graphicspath{{figuras/}}
+
+% cores iguais às dos gráficos: laranja = degradada, azul = restaurada
+\definecolor{deg}{HTML}{F37435}
+\definecolor{rest}{HTML}{2780E3}
+\definecolor{escuro}{HTML}{23373B}
+\definecolor{bom}{HTML}{2E7D32}
+\definecolor{ruim}{HTML}{C62828}
+\setbeamercolor{alerted text}{fg=deg}
+\newcommand{\bom}[1]{\textcolor{bom}{\textbf{#1}}}
+\newcommand{\ruim}[1]{\textcolor{ruim}{\textbf{#1}}}
+\setbeamerfont{caption}{size=\scriptsize}
+
+\title{Restauração Adaptativa de Imagens Degradadas\\para a Geração Automática de Descrições}
+\subtitle{Projeto de Pesquisa --- BCC326 Processamento Digital de Imagens}
+\author{Brenda Gabrielle Alves Nascimento \and Pedro Henrique Gomes de Campos}
+\institute{Departamento de Computação --- Universidade Federal de Ouro Preto}
+\date{Novembro de 2026}
+
+\begin{document}
+
+\maketitle
+
+% ---------------------------------------------------------------------------
+\begin{frame}{O problema}
+\begin{columns}[T]
+\column{0.55\textwidth}
+\textbf{\textit{Image captioning}}: gerar uma frase que descreve o conteúdo de uma imagem.
+\begin{itemize}
+  \item Aplicações: acessibilidade, busca em acervos, assistentes
+  \item Modelos são avaliados em \textbf{fotos de boa qualidade} (MS COCO)
+  \item Imagens reais chegam com \alert{ruído}, \alert{borramento}, \alert{compressão} e \alert{pouca luz}
+  \item Retreinar um modelo grande para cada degradação é caro
+\end{itemize}
+\column{0.42\textwidth}
+\begin{block}{Questões de pesquisa}
+\small
+\begin{enumerate}
+  \item Como modelos de gerações diferentes se comparam em qualidade e custo?
+  \item Quanto as degradações prejudicam as legendas?
+  \item Uma restauração clássica de PDI, aplicada \textbf{antes} do modelo, recupera a qualidade perdida? A que custo?
+\end{enumerate}
+\end{block}
+\end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{Revisão bibliográfica: 13 artigos (2020--2024)}
+\small
+\begin{columns}[T]
+\column{0.49\textwidth}
+\begin{block}{Modelos especializados em regiões}
+M$^2$ Transformer (2020), VinVL (2021)\\
+\scriptsize Atenção entre regiões e detectores de objetos melhores.
+\end{block}
+\begin{block}{Pré-treinamento em larga escala}
+BLIP, OFA, CoCa, GIT (2022)\\
+\scriptsize Milhões a bilhões de pares imagem-texto; tarefas unificadas.
+\end{block}
+\column{0.49\textwidth}
+\begin{block}{Propostas leves sobre CLIP + GPT-2}
+ClipCap (2021), SmallCap (2023)\\
+\scriptsize Poucos parâmetros treinados; recuperação de legendas.
+\end{block}
+\begin{block}{Integração com LLMs e instruções}
+Flamingo, BLIP-2, InstructBLIP, LLaVA, Florence-2\\
+\scriptsize Modelos congelados conectados; respostas guiadas por \textit{prompts}.
+\end{block}
+\end{columns}
+\vspace{0.3em}
+\textbf{Lacunas:} avaliação quase só em imagens limpas $\cdot$ métricas textuais $\neq$ fidelidade visual $\cdot$ custo de treinar modelos grandes
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{Modelo proposto: legendagem com restauração adaptativa}
+\centering
+\begin{tikzpicture}[
+  font=\small,
+  node distance=0.55cm,
+  bloco/.style={draw=escuro, rounded corners, align=center, minimum height=1.6cm, inner sep=5pt, fill=escuro!6, thick},
+  dado/.style={align=center, inner sep=2pt},
+  seta/.style={-{Stealth[length=2.4mm]}, thick, escuro}
+]
+\node[dado] (g) {Imagem\\$g$};
+\node[bloco, right=of g] (det) {\textbf{Detector}\\brilho $\mu$, ruído $\hat{\sigma}$\\nitidez $V_L$, blocos $B$};
+\node[bloco, right=of det, align=left, fill=rest!10, draw=rest] (rest) {\textbf{Restauração}\\1. correção gama\\2. filtro bilateral\\3. \textit{non-local means}\\4. máscara de nitidez};
+\node[bloco, right=of rest] (cap) {\textbf{Legendagem}\\BLIP, GIT ou\\Florence-2};
+\node[dado, right=of cap] (c) {Legenda\\$c$};
+\draw[seta] (g) -- (det);
+\draw[seta] (det) -- node[above, font=\scriptsize]{$d$} (rest);
+\draw[seta] (rest) -- node[above, font=\scriptsize]{$\hat{f}$} (cap);
+\draw[seta] (cap) -- (c);
+\end{tikzpicture}
+
+\vspace{1em}
+\begin{columns}[T]
+\column{0.32\textwidth}\centering
+\textbf{Sem treinamento}\\ \small medidas clássicas e limiares calibrados
+\column{0.32\textwidth}\centering
+\textbf{Independente do modelo}\\ \small o modelo de legendas é uma caixa-preta
+\column{0.32\textwidth}\centering
+\textbf{Só o necessário}\\ \small imagem limpa passa sem alteração
+\end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{Detector e restauração}
+\small
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{llll}
+\toprule
+\textbf{Degradação} & \textbf{Medida (sem referência)} & \textbf{Regra} & \textbf{Restauração} \\
+\midrule
+Baixa iluminação & brilho médio $\mu = \frac{1}{N}\sum Y$ & $\mu < \tau_\mu$ & correção gama $\hat f = g^{\gamma}$, $\gamma = \frac{\ln 0{,}5}{\ln \mu}$ \\
+Compressão JPEG & blocagem $B = D_{\text{borda}} / D_{\text{interno}}$ & $B > \tau_B$ & filtro bilateral \\
+Ruído & $\hat\sigma = \operatorname{mediana}(|HH_1|)/0{,}6745$ & $\hat\sigma > \tau_\sigma$ & \textit{non-local means}, $h = \hat\sigma$ \\
+Borramento & $V_L = \operatorname{Var}(\nabla^2 Y)$ & $V_L < \tau_L$ & máscara de nitidez \\
+\bottomrule
+\end{tabular}
+
+\vspace{1em}
+\begin{itemize}
+  \item Ordem fixa e medidas recalculadas a cada etapa: \textbf{iluminação $\to$ blocos $\to$ ruído $\to$ nitidez}
+  \item O aguçamento vem por último porque amplificaria o ruído e as bordas dos blocos
+  \item Limiares escolhidos em um conjunto de calibração separado (acurácia balanceada)
+\end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{Protocolo experimental}
+\centering
+\includegraphics[width=\textwidth]{degradacoes_exemplo.png}\\[0.1em]
+\scriptsize $\sigma_{\text{ruído}} = 0{,}10$ \qquad $\sigma_{\text{borramento}} = 3$ px \qquad JPEG com qualidade 10 \qquad $g = 0{,}5\,f^{2}$
+\vspace{0.5em}
+\small
+\begin{columns}[T]
+\column{0.5\textwidth}
+\begin{itemize}
+  \item \textbf{Dados:} MS COCO val2017, 100 imagens de calibração + 500 de avaliação
+  \item \textbf{10 versões} por imagem: original + 4 degradações, sem e com restauração
+\end{itemize}
+\column{0.5\textwidth}
+\begin{itemize}
+  \item \textbf{Modelos:} BLIP, GIT e Florence-2, sem ajuste (15\,000 legendas, GPU T4)
+  \item \textbf{Métricas:} BLEU-4, ROUGE-L, CIDEr, CLIPScore, tempo e teste de Wilcoxon
+\end{itemize}
+\end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{O detector acerta a degradação}
+\begin{columns}[c]
+\column{0.5\textwidth}
+\centering
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Entrada} & \textbf{Gama} & \textbf{Bilat.} & \textbf{NLM} & \textbf{Nitidez} \\
+\midrule
+Original & 0,05 & 0,00 & 0,02 & 0,00 \\
+Ruído & 0,05 & 0,00 & \bom{0,99} & 0,00 \\
+Borramento & 0,05 & 0,00 & 0,00 & \bom{1,00} \\
+JPEG & 0,05 & \bom{1,00} & 0,00 & 0,00 \\
+Escura & \bom{0,98} & 0,00 & 0,01 & 0,00 \\
+\bottomrule
+\end{tabular}\\[0.4em]
+\scriptsize Fração das 500 imagens de avaliação em que cada etapa foi acionada
+\column{0.48\textwidth}
+\begin{itemize}
+  \item Cada degradação detectada em \textbf{$\geq$ 97,8\%} das imagens
+  \item Falso positivo típico: gama em \textbf{5\%} das imagens --- fotos naturalmente escuras
+  \item Imagens limpas preservadas: legendas \textbf{idênticas} em 94--96\% dos casos, $\Delta$CIDEr $\leq$ 0,005
+\end{itemize}
+\end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{Imagens originais: qualidade $\times$ custo}
+\centering
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Modelo} & \textbf{BLEU-4} & \textbf{ROUGE-L} & \textbf{CIDEr} & \textbf{CLIPScore} & \textbf{Tempo (ms)} \\
+\midrule
+BLIP & 0,310 & 0,534 & 1,056 & 0,721 & 82,4 \\
+GIT & 0,401 & 0,598 & 1,413 & 0,762 & \bom{35,9} \\
+Florence-2 & \bom{0,427} & \bom{0,620} & \bom{1,543} & \bom{0,769} & 317,0 \\
+\bottomrule
+\end{tabular}
+
+\vspace{1.2em}
+\begin{itemize}
+  \item \textbf{Florence-2}: melhores legendas, mas quase 9$\times$ mais lento que o GIT
+  \item \textbf{GIT}: melhor equilíbrio entre qualidade e custo
+  \item \textbf{BLIP}: legendas curtas (7,2 palavras), abaixo nos dois critérios
+\end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{Efeito das degradações e da restauração}
+\centering
+\includegraphics[height=0.72\textheight]{robustez.png}\\[0.1em]
+\small Restauração melhora o CIDEr em \textbf{8/12} casos (5 signif.) e o CLIPScore em \textbf{9/12} (6 signif.)
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{Resultado por degradação}
+\small
+\renewcommand{\arraystretch}{1.45}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llll}
+\toprule
+\textbf{Degradação} & \textbf{Queda no CIDEr}\,{\scriptsize(GIT / Flor.)} & \textbf{Restauração} & \textbf{Efeito da restauração} \\
+\midrule
+Baixa iluminação & $-$8,2\% / $-$2,4\% & correção gama & \bom{recupera 91\% / 99\%} \\
+Borramento & $-$16,1\% / $-$19,2\% & máscara de nitidez & \bom{recupera 27--30\%} \\
+JPEG & $-$25,6\% / $-$13,4\% & filtro bilateral & +7,8\% no GIT; nulo no Florence-2 \\
+Ruído & $-$8,4\% / $-$4,2\% & \textit{non-local means} & \ruim{piora nos 3 modelos} \\
+\bottomrule
+\end{tabular}}
+
+\vspace{1em}
+\begin{itemize}
+  \item Borramento e JPEG destroem informação estrutural; escurecimento é invertível
+  \item Custo da restauração: \textbf{8 a 12 ms} por imagem --- exceto o NLM, com \ruim{296 ms}
+\end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{Caso de sucesso: borramento}
+\centering
+\includegraphics[width=\textwidth]{exemplo_legendas.png}
+\begin{columns}[T]
+\column{0.32\textwidth}\scriptsize
+\textbf{BLIP:} a cat sitting on a wooden bench \\ \textbf{GIT:} a kitten sitting on a wooden pallet \\ \textbf{Flor.:} a kitten sitting on a wooden bench in front of a wall
+\column{0.32\textwidth}\scriptsize
+\textbf{BLIP:} a cat sitting on a bench in a room \\ \textbf{GIT:} \ruim{the head of a cat} \\ \textbf{Flor.:} a cat sitting on a \ruim{radiator} in a room
+\column{0.32\textwidth}\scriptsize
+\textbf{BLIP:} a cat sitting on a bench in a room \\ \textbf{GIT:} \bom{a cat sitting on a bench} \\ \textbf{Flor.:} \bom{a small kitten sitting on a wooden bench}
+\end{columns}
+\vspace{0.6em}
+\small A máscara de nitidez devolve as bordas e os modelos voltam a ver \textbf{um gato sobre um banco}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{Caso de falha: ruído}
+\centering
+\includegraphics[width=0.86\textwidth]{exemplo_ruido.png}
+\begin{columns}[T]
+\column{0.32\textwidth}\scriptsize
+\textbf{BLIP:} a cat drinking water from a sink \\ \textbf{GIT:} a cat drinking water from a sink in a bathroom \\ \textbf{Flor.:} a black cat drinking water from a faucet
+\column{0.32\textwidth}\scriptsize
+\textbf{BLIP:} a cat drinking water from a sink \\ \textbf{GIT:} a cat is drinking water from a sink \\ \textbf{Flor.:} a black cat drinking water from a bathroom sink
+\column{0.32\textwidth}\scriptsize
+\textbf{BLIP:} a \ruim{dog} is standing in a bathroom sink \\ \textbf{GIT:} a black cat is standing in a \ruim{bathtub} \\ \textbf{Flor.:} a \ruim{black towel} is in a sink with soap
+\end{columns}
+\vspace{0.5em}
+\small Com ruído os três modelos acertam; o NLM apaga o pelo e o filete de água
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{Análise manual de erros}
+\begin{columns}[c]
+\column{0.46\textwidth}
+\centering
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{lccc}
+\toprule
+ & \textbf{Orig.} & \textbf{Degr.} & \textbf{Rest.} \\
+\midrule
+Correta & 48 & 44 & 45 \\
+Objeto trocado & 1 & \ruim{6} & 5 \\
+Omissão & 4 & 4 & 5 \\
+Atributo & 3 & 3 & 2 \\
+Relação & 3 & 1 & 2 \\
+Alucinação & 1 & 2 & 1 \\
+\bottomrule
+\end{tabular}\\[0.4em]
+\scriptsize 20 pares sorteados $\times$ 3 modelos (60 legendas por coluna)
+\column{0.52\textwidth}
+\small
+\begin{itemize}
+  \item Degradações causam sobretudo \textbf{troca de objetos parecidos}: jornal $\to$ livro, laranja $\to$ bola
+  \item Corretas: Florence-2 51/60, GIT 49/60, BLIP 37/60 --- o BLIP \textbf{omite} o elemento principal
+  \item Parte dos erros já ocorre na imagem original: limitação do modelo, não da imagem
+\end{itemize}
+\end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{Conclusões}
+\begin{itemize}
+  \item Um detector simples, com medidas clássicas de PDI, identifica a degradação em $\geq$ 97,8\% dos casos sem prejudicar imagens limpas
+  \item A restauração \bom{elimina a perda por baixa iluminação} e \bom{reduz a de borramento e JPEG}, com custo de $\approx$ 10 ms
+  \item A filtragem de ruído \ruim{piora as legendas}: melhorar a aparência da imagem $\neq$ preservar o que o modelo usa para reconhecer
+\end{itemize}
+
+\begin{block}{Trabalhos futuros}
+\small
+Escolher os parâmetros da restauração pelas métricas de legendas $\cdot$ remover ou suavizar o NLM $\cdot$ degradações combinadas e em várias intensidades $\cdot$ comparar com restauração por aprendizado profundo e modelos maiores
+\end{block}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[standout]
+Obrigado!\\[1em]
+\normalsize Perguntas?\\[1.5em]
+\footnotesize\url{https://github.com/Brendagnasc/pdi-image-captioning}
+\end{frame}
+
+\end{document}
