@@ -11,7 +11,10 @@ Transforma os CSVs do experimento em material para o texto e os slides:
   texto/tabelas/tab_custo.tex       tempo de restauração por condição
   texto/figuras/robustez.png        gráfico degradada x restaurada x original
   texto/figuras/exemplo_legendas.png  exemplo qualitativo (maior ganho)
+  texto/figuras/exemplo_ruido.png     exemplo qualitativo (maior perda, ruído)
+  slides/figuras/exemplo_*.png        os mesmos exemplos sem as legendas (vão no slide)
   resultados/analise_manual.csv     planilha para a classificação manual de erros
+  texto/tabelas/tab_erros.tex       contagem dos erros (depois da planilha preenchida)
 
 Uso:
     python codigo/analise.py
@@ -31,6 +34,7 @@ RAIZ = Path(__file__).resolve().parent.parent
 RES = RAIZ / "resultados"
 TABELAS = RAIZ / "texto" / "tabelas"
 FIGURAS = RAIZ / "texto" / "figuras"
+FIG_SLIDES = RAIZ / "slides" / "figuras"
 
 MODELOS = ["blip", "git", "florence2"]
 NOME_MODELO = {"blip": "BLIP", "git": "GIT", "florence2": "Florence-2"}
@@ -250,9 +254,10 @@ def figura_robustez(metricas):
     print(f"  {FIGURAS / 'robustez.png'}")
 
 
-def figura_exemplo(legendas, sub):
+def figura_exemplo(legendas, sub, sinal=+1, arquivo="exemplo_legendas.png", degradacao=None):
     """Escolhe a (imagem, degradação) em que a restauração mais aumentou o
-    CIDEr médio dos três modelos e mostra as três versões com as legendas."""
+    CIDEr médio dos três modelos (sinal=-1: mais diminuiu; degradacao restringe
+    a busca a um tipo) e mostra as três versões com as legendas."""
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
@@ -267,8 +272,9 @@ def figura_exemplo(legendas, sub):
 
     melhor, ganho_max = None, -np.inf
     for (i, c), v in cider.items():
-        if c in DEGRADACOES and (i, f"{c}+restaurada") in cider:
-            ganho = np.mean(list(cider[(i, f"{c}+restaurada")].values())) - np.mean(list(v.values()))
+        if c in DEGRADACOES and (degradacao is None or c == degradacao) \
+                and (i, f"{c}+restaurada") in cider:
+            ganho = sinal * (np.mean(list(cider[(i, f"{c}+restaurada")].values())) - np.mean(list(v.values())))
             if ganho > ganho_max:
                 melhor, ganho_max = (i, c), ganho
     i, d = melhor
@@ -288,9 +294,72 @@ def figura_exemplo(legendas, sub):
                             for m in MODELOS)
         ax.text(0.0, -0.04, legenda, transform=ax.transAxes, va="top", fontsize=8.5)
     fig.tight_layout()
-    fig.savefig(FIGURAS / "exemplo_legendas.png", dpi=200, bbox_inches="tight")
+    fig.savefig(FIGURAS / arquivo, dpi=200, bbox_inches="tight")
     plt.close(fig)
-    print(f"  {FIGURAS / 'exemplo_legendas.png'}  (imagem {i}, {d}, ganho de CIDEr {ganho_max:+.2f})")
+
+    # versão para os slides: só as imagens, as legendas ficam no próprio slide
+    fig, eixos = plt.subplots(1, 3, figsize=(12, 3.6))
+    for ax, (cond, img), tit in zip(eixos, paineis, titulos):
+        ax.imshow(para_uint8(img))
+        ax.set_title(tit, fontsize=14)
+        ax.axis("off")
+    fig.tight_layout()
+    FIG_SLIDES.mkdir(parents=True, exist_ok=True)
+    fig.savefig(FIG_SLIDES / arquivo, dpi=150, bbox_inches="tight")
+    plt.close(fig)
+    print(f"  {FIGURAS / arquivo}  (imagem {i}, {d}, variação de CIDEr {sinal * ganho_max:+.2f})")
+
+
+# ---------------------------------------------------------------------------
+# Tabela da análise manual (depois de preenchida a planilha)
+# ---------------------------------------------------------------------------
+
+CATEGORIAS = [("correta", "Correta"), ("alucinacao", "Alucin."), ("objeto_trocado", "Obj. trocado"),
+              ("atributo", "Atributo"), ("relacao", "Relação"), ("omissao", "Omissão")]
+
+
+def tabela_erros():
+    """Conta as categorias de erro por versão (original/degradada/restaurada) e modelo."""
+    linhas = ler_csv("analise_manual.csv")
+    feitas = [l for l in linhas if l["erro"].strip()]
+    if not feitas:
+        print("  analise_manual.csv ainda não foi preenchida; tabela de erros pulada")
+        return
+    if len(feitas) < len(linhas):
+        print(f"  atenção: só {len(feitas)} de {len(linhas)} legendas classificadas")
+    cont = defaultdict(lambda: defaultdict(int))
+    for l in feitas:
+        cont[(l["versao"], l["modelo"])][l["erro"]] += 1
+    corpo = []
+    for versao, nome in (("original", "Original"), ("degradada", "Degradada"), ("restaurada", "Restaurada")):
+        blocos = []
+        for m in MODELOS:
+            c = cont[(versao, m)]
+            blocos.append(f"{NOME_MODELO[m]} & " + " & ".join(str(c[k]) for k, _ in CATEGORIAS) + r" \\")
+        corpo.append(rf"\multirow{{3}}{{*}}{{{nome}}} & " + blocos[0] + "\n"
+                     + "\n".join(" & " + b for b in blocos[1:]))
+    cab = " & ".join(rf"\textbf{{{t}}}" for _, t in CATEGORIAS)
+    n_pares = len({(l["id"], l["degradacao"]) for l in linhas})
+    salvar_tabela("tab_erros.tex", r"""\begin{table}[!ht]
+\centering
+\caption{Classificação manual das legendas de """ + str(n_pares) + r""" pares de imagem e degradação, por versão da imagem e modelo (número de legendas em cada categoria).}
+\label{tab:erros}
+\small
+\begin{tabular}{|l|l|c|c|c|c|c|c|}
+\hline
+\textbf{Versão} & \textbf{Modelo} & """ + cab + r""" \\
+\hline
+""" + "\n\\hline\n".join(corpo) + r"""
+\hline
+\end{tabular}
+\end{table}
+""")
+    for versao in ("original", "degradada", "restaurada"):
+        tot = defaultdict(int)
+        for m in MODELOS:
+            for k, v in cont[(versao, m)].items():
+                tot[k] += v
+        print(f"    {versao:10s} " + "  ".join(f"{k}={tot[k]}" for k, _ in CATEGORIAS))
 
 
 # ---------------------------------------------------------------------------
@@ -338,8 +407,12 @@ def main():
     print("Figuras:")
     figura_robustez(metricas)
     figura_exemplo(legendas, sub)
+    figura_exemplo(legendas, sub, sinal=-1, arquivo="exemplo_ruido.png", degradacao="ruido")
     print("Análise manual:")
-    planilha_manual(legendas, sub)
+    if (RES / "analise_manual.csv").exists():
+        tabela_erros()          # não sobrescreve a planilha já sorteada/preenchida
+    else:
+        planilha_manual(legendas, sub)
 
 
 if __name__ == "__main__":

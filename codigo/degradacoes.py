@@ -11,6 +11,8 @@ com formato (altura, largura, 3), canais RGB e valores entre 0 e 1.
 Uso (gera texto/figuras/degradacoes_exemplo.png, para o texto e os slides):
     python codigo/degradacoes.py --exemplo
     python codigo/degradacoes.py --exemplo --imagem caminho/da/foto.jpg
+    python codigo/degradacoes.py --exemplo --imagem dados/coco_val2017/imagens/000000402346.jpg \
+                                 --saida slides/figuras/degradacoes_exemplo.png
 """
 
 import argparse
@@ -141,6 +143,8 @@ def main():
     parser = argparse.ArgumentParser(description="Degradações controladas.")
     parser.add_argument("--exemplo", action="store_true", help="gera a figura de exemplo")
     parser.add_argument("--imagem", type=Path, help="imagem usada no exemplo")
+    parser.add_argument("--saida", type=Path, default=RAIZ / "texto" / "figuras" / "degradacoes_exemplo.png",
+                        help="arquivo da figura")
     args = parser.parse_args()
 
     if not args.exemplo:
@@ -152,7 +156,7 @@ def main():
         sub = json.loads((RAIZ / "dados" / "subconjunto.json").read_text(encoding="utf-8"))
         caminho = RAIZ / sub["pasta_imagens"] / sub["avaliacao"][0]["arquivo"]
 
-    figura_exemplo(caminho, RAIZ / "texto" / "figuras" / "degradacoes_exemplo.png")
+    figura_exemplo(caminho, args.saida)
 
 
 if __name__ == "__main__":
