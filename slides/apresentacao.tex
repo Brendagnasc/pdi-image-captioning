@@ -1,326 +1,612 @@
-\documentclass[aspectratio=169,11pt]{beamer}
+\documentclass[aspectratio=169,10pt,xcolor=table]{beamer}
 
+% ===========================================================================
+% Pacotes
+% ===========================================================================
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage[brazil]{babel}
-\usepackage{lmodern}
+\usepackage{tgheros}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{microtype}
 \usepackage{amsmath,amssymb}
 \usepackage{booktabs}
-\usepackage{multirow}
+\usepackage{colortbl}
+\usepackage{pifont}
 \usepackage{tikz}
-\usetikzlibrary{arrows.meta,positioning}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,backgrounds}
+\usepackage[natbibapa]{apacite}
+\graphicspath{{figuras/}{figuras/miniaturas/}}
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+% referências compactas: fonte pequena, sem URL e sem DOI
+\renewcommand{\bibliographytypesize}{\fontsize{6.4}{7.6}\selectfont}
+\newcommand{\semlinks}{\renewcommand{\url}[1]{}\renewcommand{\BRetrievedFrom}{}\renewcommand{\doiprefix}{}\def\doi##1{}}
 
-\usetheme[progressbar=frametitle,numbering=fraction,block=fill]{metropolis}
-\graphicspath{{figuras/}}
+% ===========================================================================
+% Cores (as mesmas dos gráficos: laranja = degradada, azul = restaurada)
+% ===========================================================================
+\definecolor{navy}{HTML}{1B2A41}
+\definecolor{tinta}{HTML}{1F1F1E}
+\definecolor{tinta2}{HTML}{52514E}
+\definecolor{mudo}{HTML}{898781}
+\definecolor{linha}{HTML}{E1E0D9}
+\definecolor{painel}{HTML}{F3F4F6}
+\definecolor{deg}{HTML}{EB6834}
+\definecolor{rest}{HTML}{2A78D6}
+\definecolor{bom}{HTML}{0CA30C}
+\definecolor{bomtexto}{HTML}{006300}
+\definecolor{aviso}{HTML}{E09A00}
+\definecolor{ruim}{HTML}{D03B3B}
+\definecolor{lane1}{HTML}{1BAF7A}
+\definecolor{lane2}{HTML}{6250D6}
+\definecolor{lane3}{HTML}{EDA100}
+\definecolor{lane4}{HTML}{E87BA4}
 
-% cores iguais às dos gráficos: laranja = degradada, azul = restaurada
-\definecolor{deg}{HTML}{F37435}
-\definecolor{rest}{HTML}{2780E3}
-\definecolor{escuro}{HTML}{23373B}
-\definecolor{bom}{HTML}{2E7D32}
-\definecolor{ruim}{HTML}{C62828}
+% ===========================================================================
+% Tema
+% ===========================================================================
+\setbeamertemplate{navigation symbols}{}
+\setbeamersize{text margin left=0.8cm, text margin right=0.8cm}
+\setbeamercolor{normal text}{fg=tinta}
+\setbeamercolor{structure}{fg=rest}
 \setbeamercolor{alerted text}{fg=deg}
-\newcommand{\bom}[1]{\textcolor{bom}{\textbf{#1}}}
-\newcommand{\ruim}[1]{\textcolor{ruim}{\textbf{#1}}}
-\setbeamerfont{caption}{size=\scriptsize}
+\setbeamerfont{normal text}{size=\small}
+\setbeamertemplate{itemize item}{\raisebox{0.15ex}{\color{rest}\scriptsize$\blacksquare$}}
+\setbeamertemplate{itemize subitem}{\color{mudo}--}
+\setlength{\leftmargini}{1.1em}
+\setbeamertemplate{frametitle continuation}{\color{mudo}(\insertcontinuationcount)}
 
-\title{Restauração Adaptativa de Imagens Degradadas\\para a Geração Automática de Descrições}
-\subtitle{Projeto de Pesquisa --- BCC326 Processamento Digital de Imagens}
-\author{Brenda Gabrielle Alves Nascimento \and Pedro Henrique Gomes de Campos}
-\institute{Departamento de Computação --- Universidade Federal de Ouro Preto}
-\date{Novembro de 2026}
+% título do slide: seção em caixa-alta azul + título em azul-escuro
+\setbeamertemplate{frametitle}{%
+  \nointerlineskip\vskip0.45cm%
+  {\fontsize{6.5}{7}\selectfont\bfseries\color{rest}\textls[160]{\MakeUppercase{\insertsectionhead}}}\par
+  \vskip2pt
+  {\fontsize{15}{18}\selectfont\bfseries\color{navy}\insertframetitle}\par
+  \vskip0.1cm}
+
+% rodapé: créditos, número do slide e barra de progresso
+\newlength{\barra}
+\setbeamertemplate{footline}{%
+  \pgfmathsetlength{\barra}{\paperwidth*\insertframenumber/\inserttotalframenumber}%
+  \hbox to \paperwidth{\hskip0.8cm%
+    {\fontsize{6}{7}\selectfont\color{mudo}Nascimento \& Campos \;·\; Restauração adaptativa para \textit{image captioning}}%
+    \hfill{\fontsize{6.5}{7}\selectfont\bfseries\color{navy}\insertframenumber\color{mudo}\,/\,\inserttotalframenumber}\hskip0.8cm}%
+  \vskip0.2cm%
+  \hbox{\color{linha}\rule{\paperwidth}{1.6pt}}\vskip-1.6pt%
+  \hbox{\color{rest}\rule{\barra}{1.6pt}}}
+
+% ===========================================================================
+% Atalhos
+% ===========================================================================
+\newcommand{\fonte}[1]{{\fontsize{6}{7}\selectfont\color{mudo}\citep{#1}}}
+\newcommand{\rotulo}[1]{{\fontsize{6.5}{7.5}\selectfont\bfseries\color{mudo}\textls[100]{\MakeUppercase{#1}}}}
+\newcommand{\badge}[2]{\tikz[baseline=-0.65ex]\node[circle,fill=#1,text=white,inner sep=0pt,minimum size=1.35em,font=\footnotesize\bfseries]{#2};}
+\newcommand{\certo}{\badge{bom}{\ding{51}}}
+\newcommand{\errado}{\badge{ruim}{\ding{55}}}
+\newcommand{\parcial}{\badge{aviso}{$\approx$}}
+\newcommand{\bom}[1]{\textcolor{bomtexto}{\textbf{#1}}}
+\newcommand{\ruim}[1]{\textcolor{ruim}{\textbf{#1}}}
+\newcommand{\cel}[2]{\cellcolor{rest!#1}\ifnum#1>50 \color{white}\bfseries\fi #2}
+\newcommand{\num}[1]{{\fontsize{20}{22}\selectfont\bfseries\color{navy}#1}}
+
+\tikzset{
+  caixa/.style={draw=linha, fill=painel, rounded corners=3pt, align=center, inner sep=5pt, font=\scriptsize},
+  seta/.style={-{Stealth[length=2.2mm,width=1.8mm]}, line width=1pt, color=tinta2},
+  pilula/.style={rounded corners=5pt, inner xsep=4pt, inner ysep=2.5pt, font=\fontsize{6.5}{7}\selectfont, draw=#1, fill=#1!12, text=tinta},
+  usado/.style={rounded corners=5pt, inner xsep=4pt, inner ysep=2.5pt, font=\fontsize{6.5}{7}\selectfont\bfseries, draw=rest, fill=rest, text=white},
+}
 
 \begin{document}
+% citações sempre na forma curta (Autor et al., ano)
+\shortcites{Cornia2020M2,Zhang2021VinVL,Mokady2021ClipCap,Ramos2023SmallCap,Li2022BLIP,Wang2022OFA,Yu2022CoCa,Wang2022GIT,Alayrac2022Flamingo,Li2023BLIP2,Dai2023InstructBLIP,Liu2023LLaVA,Xiao2024Florence2,Lin2014COCO,Papineni2002BLEU,Lin2004ROUGE,Vedantam2015CIDEr,Hessel2021CLIPScore,Wilcoxon1945,Gonzalez2018DIP,Donoho1994Wavelet,PechPacheco2000Laplacian,Wang2002Blockiness,Tomasi1998Bilateral,Buades2005NLM}
 
-\maketitle
-
-% ---------------------------------------------------------------------------
-\begin{frame}{O problema}
-\begin{columns}[T]
-\column{0.55\textwidth}
-\textbf{\textit{Image captioning}}: gerar uma frase que descreve o conteúdo de uma imagem.
-\begin{itemize}
-  \item Aplicações: acessibilidade, busca em acervos, assistentes
-  \item Modelos são avaliados em \textbf{fotos de boa qualidade} (MS COCO)
-  \item Imagens reais chegam com \alert{ruído}, \alert{borramento}, \alert{compressão} e \alert{pouca luz}
-  \item Retreinar um modelo grande para cada degradação é caro
-\end{itemize}
-\column{0.42\textwidth}
-\begin{block}{Questões de pesquisa}
-\small
-\begin{enumerate}
-  \item Como modelos de gerações diferentes se comparam em qualidade e custo?
-  \item Quanto as degradações prejudicam as legendas?
-  \item Uma restauração clássica de PDI, aplicada \textbf{antes} do modelo, recupera a qualidade perdida? A que custo?
-\end{enumerate}
-\end{block}
-\end{columns}
+% ===========================================================================
+% CAPA
+% ===========================================================================
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[navy] (current page.south west) rectangle (current page.north east);
+  % faixa de miniaturas: a mesma cena com as quatro degradações
+  \foreach \img/\nome [count=\k from 0] in {capa_original/Original,capa_ruido/Ruído,capa_borramento/Borramento,capa_jpeg/JPEG,capa_escuro/Baixa iluminação}{
+    \node[anchor=south west, inner sep=0] (t\k) at ($(current page.south west)+(\k*3.2cm,0)$)
+      {\includegraphics[width=3.2cm,height=2.15cm]{\img}};
+    \fill[navy, opacity=0.55] (t\k.south west) rectangle ($(t\k.south east)+(0,0.42cm)$);
+    \node[anchor=south west, text=white, font=\fontsize{7}{8}\selectfont\bfseries] at (t\k.south west) {\nome};
+  }
+  \fill[rest] ($(current page.south west)+(0,2.15cm)$) rectangle ($(current page.south east)+(0,2.21cm)$);
+  % texto
+  \node[anchor=north west, text width=14.0cm, align=left] at ($(current page.north west)+(0.9cm,-0.85cm)$) {%
+    {\fontsize{7}{8}\selectfont\bfseries\color{rest!55!white}\textls[160]{PROJETO DE PESQUISA \;·\; BCC326 PROCESSAMENTO DIGITAL DE IMAGENS}}\\[0.35cm]
+    {\fontsize{21}{25}\selectfont\bfseries\color{white}Restauração adaptativa de imagens degradadas para a geração automática de descrições}\\[0.45cm]
+    {\fontsize{9.5}{12}\selectfont\color{white}Brenda Gabrielle Alves Nascimento \;·\; Pedro Henrique Gomes de Campos}\\[0.1cm]
+    {\fontsize{8}{10}\selectfont\color{white!70!navy}Departamento de Computação, Universidade Federal de Ouro Preto \;·\; Dezembro de 2026}};
+\end{tikzpicture}
 \end{frame}
 
-% ---------------------------------------------------------------------------
-\begin{frame}{Revisão bibliográfica: 13 artigos (2020--2024)}
-\small
-\begin{columns}[T]
-\column{0.49\textwidth}
-\begin{block}{Modelos especializados em regiões}
-M$^2$ Transformer (2020), VinVL (2021)\\
-\scriptsize Atenção entre regiões e detectores de objetos melhores.
-\end{block}
-\begin{block}{Pré-treinamento em larga escala}
-BLIP, OFA, CoCa, GIT (2022)\\
-\scriptsize Milhões a bilhões de pares imagem-texto; tarefas unificadas.
-\end{block}
-\column{0.49\textwidth}
-\begin{block}{Propostas leves sobre CLIP + GPT-2}
-ClipCap (2021), SmallCap (2023)\\
-\scriptsize Poucos parâmetros treinados; recuperação de legendas.
-\end{block}
-\begin{block}{Integração com LLMs e instruções}
-Flamingo, BLIP-2, InstructBLIP, LLaVA, Florence-2\\
-\scriptsize Modelos congelados conectados; respostas guiadas por \textit{prompts}.
-\end{block}
-\end{columns}
-\vspace{0.3em}
-\textbf{Lacunas:} avaliação quase só em imagens limpas $\cdot$ métricas textuais $\neq$ fidelidade visual $\cdot$ custo de treinar modelos grandes
-\end{frame}
+% ===========================================================================
+\section{Introdução}
+% ===========================================================================
 
-% ---------------------------------------------------------------------------
-\begin{frame}{Modelo proposto: legendagem com restauração adaptativa}
+\begin{frame}{Mesmo o melhor modelo erra quando a imagem piora}
 \centering
-\begin{tikzpicture}[
-  font=\small,
-  node distance=0.55cm,
-  bloco/.style={draw=escuro, rounded corners, align=center, minimum height=1.6cm, inner sep=5pt, fill=escuro!6, thick},
-  dado/.style={align=center, inner sep=2pt},
-  seta/.style={-{Stealth[length=2.4mm]}, thick, escuro}
-]
-\node[dado] (g) {Imagem\\$g$};
-\node[bloco, right=of g] (det) {\textbf{Detector}\\brilho $\mu$, ruído $\hat{\sigma}$\\nitidez $V_L$, blocos $B$};
-\node[bloco, right=of det, align=left, fill=rest!10, draw=rest] (rest) {\textbf{Restauração}\\1. correção gama\\2. filtro bilateral\\3. \textit{non-local means}\\4. máscara de nitidez};
-\node[bloco, right=of rest] (cap) {\textbf{Legendagem}\\BLIP, GIT ou\\Florence-2};
-\node[dado, right=of cap] (c) {Legenda\\$c$};
-\draw[seta] (g) -- (det);
-\draw[seta] (det) -- node[above, font=\scriptsize]{$d$} (rest);
-\draw[seta] (rest) -- node[above, font=\scriptsize]{$\hat{f}$} (cap);
-\draw[seta] (cap) -- (c);
+\begin{tikzpicture}[every node/.style={inner sep=0}]
+  \foreach \img/\nome/\cor/\leg [count=\k from 0] in {
+      mot_original/Original/navy/{A woman holding an \bom{umbrella} in her right hand.},
+      mot_ruido/Ruído/deg/{A person holding a \ruim{stick} in their hand.},
+      mot_borramento/Borramento/deg/{A blurry photo of a person holding a \ruim{stick}.},
+      mot_jpeg/JPEG/deg/{A person holding a \ruim{stick} in their hand.},
+      mot_escuro/Baixa iluminação/deg/{A woman holding a wooden \bom{umbrella} in her hands.}}{
+    \node[anchor=north west] (i\k) at (\k*2.92cm,0) {\includegraphics[width=2.75cm]{\img}};
+    \node[anchor=south west, font=\scriptsize\bfseries, text=\cor] at ($(i\k.north west)+(0,0.08cm)$) {\nome};
+    \node[anchor=north west, text width=2.75cm, align=left, font=\fontsize{7}{8.5}\selectfont\itshape] at ($(i\k.south west)+(0,-0.12cm)$) {\leg};
+  }
+  \node[anchor=north west, font=\fontsize{6.5}{7}\selectfont\color{mudo}] at ($(i0.south west)+(0,-1.05cm)$) {Legendas do Florence-2 \citep{Xiao2024Florence2} para a mesma imagem do MS COCO.};
 \end{tikzpicture}
 
-\vspace{1em}
-\begin{columns}[T]
-\column{0.32\textwidth}\centering
-\textbf{Sem treinamento}\\ \small medidas clássicas e limiares calibrados
-\column{0.32\textwidth}\centering
-\textbf{Independente do modelo}\\ \small o modelo de legendas é uma caixa-preta
-\column{0.32\textwidth}\centering
-\textbf{Só o necessário}\\ \small imagem limpa passa sem alteração
-\end{columns}
+\vspace{0.35cm}
+\begin{tikzpicture}
+  \node[fill=navy, text=white, rounded corners=3pt, text width=14.0cm, inner sep=7pt, align=left, font=\small] (obj)
+    {\textbf{Objetivo:} recuperar a qualidade das legendas aplicando restauração \textbf{clássica de PDI antes do modelo}, sem retreiná-lo.};
+  \foreach \q/\txt [count=\k from 0] in {Q1/{Como modelos de gerações diferentes se comparam em qualidade e custo?},
+                                       Q2/{Quanto cada degradação prejudica as legendas?},
+                                       Q3/{A restauração recupera a qualidade perdida? A que custo?}}{
+    \node[caixa, anchor=north west, text width=4.35cm, align=left, minimum height=1.0cm] (q\k) at ($(obj.south west)+(\k*4.83cm,-0.2cm)$)
+      {{\color{rest}\bfseries\q}\quad \txt};
+  }
+\end{tikzpicture}
 \end{frame}
 
 % ---------------------------------------------------------------------------
-\begin{frame}{Detector e restauração}
-\small
-\renewcommand{\arraystretch}{1.35}
-\begin{tabular}{llll}
-\toprule
-\textbf{Degradação} & \textbf{Medida (sem referência)} & \textbf{Regra} & \textbf{Restauração} \\
-\midrule
-Baixa iluminação & brilho médio $\mu = \frac{1}{N}\sum Y$ & $\mu < \tau_\mu$ & correção gama $\hat f = g^{\gamma}$, $\gamma = \frac{\ln 0{,}5}{\ln \mu}$ \\
-Compressão JPEG & blocagem $B = D_{\text{borda}} / D_{\text{interno}}$ & $B > \tau_B$ & filtro bilateral \\
-Ruído & $\hat\sigma = \operatorname{mediana}(|HH_1|)/0{,}6745$ & $\hat\sigma > \tau_\sigma$ & \textit{non-local means}, $h = \hat\sigma$ \\
-Borramento & $V_L = \operatorname{Var}(\nabla^2 Y)$ & $V_L < \tau_L$ & máscara de nitidez \\
-\bottomrule
-\end{tabular}
-
-\vspace{1em}
-\begin{itemize}
-  \item Ordem fixa e medidas recalculadas a cada etapa: \textbf{iluminação $\to$ blocos $\to$ ruído $\to$ nitidez}
-  \item O aguçamento vem por último porque amplificaria o ruído e as bordas dos blocos
-  \item Limiares escolhidos em um conjunto de calibração separado (acurácia balanceada)
-\end{itemize}
-\end{frame}
-
-% ---------------------------------------------------------------------------
-\begin{frame}{Protocolo experimental}
+\begin{frame}{Revisão bibliográfica: 13 artigos de 2020 a 2024}
+\nocite{Cornia2020M2,Zhang2021VinVL,Mokady2021ClipCap,Ramos2023SmallCap,Li2022BLIP,Wang2022OFA,Yu2022CoCa,Wang2022GIT,Alayrac2022Flamingo,Li2023BLIP2,Dai2023InstructBLIP,Liu2023LLaVA,Xiao2024Florence2}
 \centering
-\includegraphics[width=\textwidth]{degradacoes_exemplo.png}\\[0.1em]
-\scriptsize $\sigma_{\text{ruído}} = 0{,}10$ \qquad $\sigma_{\text{borramento}} = 3$ px \qquad JPEG com qualidade 10 \qquad $g = 0{,}5\,f^{2}$
-\vspace{0.5em}
-\small
+\begin{tikzpicture}[x=1cm,y=1cm]
+  % eixo dos anos
+  \foreach \ano [count=\k from 0] in {2020,2021,2022,2023,2024}{
+    \pgfmathsetmacro{\x}{4.3+\k*2.35}
+    \node[font=\scriptsize\bfseries, text=navy] at (\x,0.55) {\ano};
+    \draw[linha, line width=0.6pt] (\x,0.35) -- (\x,-4.35);
+  }
+  % faixas
+  \foreach \y/\h/\cor/\nome [count=\k] in {0/0.62/lane1/{Regiões e detectores},
+                                            -0.85/0.62/lane2/{Leves: CLIP + GPT-2},
+                                            -1.95/1.05/lane3/{Pré-treino em larga escala},
+                                            -3.4/1.05/lane4/{LLMs e instruções}}{
+    \fill[\cor!7, rounded corners=3pt] (0,\y+\h/2) rectangle (14.4,\y-\h/2);
+    \fill[\cor] (0,\y+\h/2) rectangle (0.09,\y-\h/2);
+    \node[anchor=west, font=\fontsize{7}{8}\selectfont\bfseries, text=tinta, text width=2.7cm] at (0.2,\y) {\nome};
+  }
+  % faixa 1
+  \node[pilula=lane1] at (4.3,0) {M$^2$ Transformer};
+  \node[pilula=lane1] at (6.65,0) {VinVL};
+  % faixa 2
+  \node[pilula=lane2] at (6.65,-0.85) {ClipCap};
+  \node[pilula=lane2] at (11.35,-0.85) {SmallCap};
+  % faixa 3 (2022)
+  \node[usado] at (8.45,-1.72) {BLIP};
+  \node[pilula=lane3] at (9.55,-1.72) {OFA};
+  \node[pilula=lane3] at (8.45,-2.2) {CoCa};
+  \node[usado] at (9.55,-2.2) {GIT};
+  % faixa 4
+  \node[pilula=lane4] at (9.0,-3.4) {Flamingo};
+  \node[pilula=lane4] at (10.8,-3.17) {BLIP-2};
+  \node[pilula=lane4] at (11.95,-3.17) {LLaVA};
+  \node[pilula=lane4] at (11.35,-3.63) {InstructBLIP};
+  \node[usado] at (13.7,-3.4) {Florence-2};
+  % legenda
+  \node[usado, anchor=east] at (14.4,-4.35) {usados nos experimentos};
+  \node[pilula=mudo, anchor=east] at (10.9,-4.35) {demais artigos revisados};
+\end{tikzpicture}
+
+\vspace{0.25cm}
+\begin{tikzpicture}
+  \node[draw=deg, fill=deg!8, rounded corners=3pt, text width=13.9cm, inner sep=6pt, align=left, font=\small]
+    {\textbf{Lacuna:} os modelos evoluíram em escala e generalidade, mas são avaliados em \textbf{fotografias de boa qualidade}. A robustez a ruído, borramento, compressão e pouca luz quase não é discutida.};
+\end{tikzpicture}
+\end{frame}
+
+% ===========================================================================
+\section{Método}
+% ===========================================================================
+
+\begin{frame}{Pipeline proposto: restaurar só o necessário}
+\centering
+\begin{tikzpicture}[node distance=0.42cm]
+  \node[inner sep=0] (in) {\includegraphics[width=2.3cm]{pipe_entrada}};
+  \node[anchor=south, font=\scriptsize\bfseries, text=deg] at ($(in.north)+(0,0.06)$) {imagem borrada};
+
+  \node[caixa, right=of in, text width=2.75cm, align=left] (det) {%
+    \centering\textbf{1. Detector}\par\vspace{2pt}\raggedright
+    $\mu = 0{,}51$ \hfill {\color{mudo}normal}\\
+    $B = 1{,}01$ \hfill {\color{mudo}normal}\\
+    $\hat\sigma = 0{,}0004$ \hfill {\color{mudo}normal}\\
+    {\color{deg}\bfseries $V_L = 1{,}8{\cdot}10^{-5}$\hfill borrada}};
+
+  \node[caixa, right=of det, text width=2.55cm, align=left] (rest) {%
+    \centering\textbf{2. Restauração}\par\vspace{2pt}\raggedright
+    {\color{mudo}correção gama}\\
+    {\color{mudo}filtro bilateral}\\
+    {\color{mudo}\textit{non-local means}}\\
+    {\color{rest}\bfseries máscara de nitidez}};
+
+  \node[inner sep=0, right=of rest] (out) {\includegraphics[width=2.3cm]{pipe_restaurada}};
+  \node[anchor=south, font=\scriptsize\bfseries, text=rest] at ($(out.north)+(0,0.06)$) {imagem restaurada};
+
+  \node[caixa, right=of out, text width=1.95cm, fill=navy, draw=navy, text=white] (cap) {%
+    \textbf{3. Legenda}\\[2pt] BLIP, GIT ou Florence-2\\[1pt] {\fontsize{6}{7}\selectfont pesos congelados}};
+
+  \draw[seta] (in) -- (det);
+  \draw[seta] (det) -- (rest);
+  \draw[seta] (rest) -- (out);
+  \draw[seta] (out) -- (cap);
+
+  % saídas
+  \node[draw=rest, fill=rest!8, rounded corners=3pt, below=0.5cm of cap.south east, anchor=north east, font=\scriptsize, inner sep=5pt, align=left]
+    (ok) {\certo\; com o pipeline, GIT:\\ \textit{``a cat sitting on a bench.''}};
+  \draw[seta, rest] (cap.south) -- (cap.south |- ok.north);
+  \node[draw=ruim, fill=ruim!7, rounded corners=3pt, below=0.5cm of in.south west, anchor=north west, font=\scriptsize, inner sep=5pt, align=left]
+    (nok) {\errado\; direto no modelo, GIT:\\ \textit{``the head of a cat''}};
+  \draw[seta, ruim] (in.south -| nok.north) -- (nok.north);
+\end{tikzpicture}
+
+\vspace{0.5cm}
 \begin{columns}[T]
-\column{0.5\textwidth}
-\begin{itemize}
-  \item \textbf{Dados:} MS COCO val2017, 100 imagens de calibração + 500 de avaliação
-  \item \textbf{10 versões} por imagem: original + 4 degradações, sem e com restauração
-\end{itemize}
-\column{0.5\textwidth}
-\begin{itemize}
-  \item \textbf{Modelos:} BLIP, GIT e Florence-2, sem ajuste (15\,000 legendas, GPU T4)
-  \item \textbf{Métricas:} BLEU-4, ROUGE-L, CIDEr, CLIPScore, tempo e teste de Wilcoxon
-\end{itemize}
+\column{0.32\textwidth}\centering
+{\color{rest}\bfseries Sem treinamento}\\{\scriptsize medidas clássicas e limiares calibrados}
+\column{0.32\textwidth}\centering
+{\color{rest}\bfseries Independente do modelo}\\{\scriptsize o modelo de legendas é uma caixa-preta}
+\column{0.32\textwidth}\centering
+{\color{rest}\bfseries Só o necessário}\\{\scriptsize uma imagem limpa passa sem alteração}
 \end{columns}
 \end{frame}
 
 % ---------------------------------------------------------------------------
-\begin{frame}{O detector acerta a degradação}
+\begin{frame}{Detector: quatro medidas sem referência}
+\begin{columns}[T]
+\column{0.245\textwidth}
+\rotulo{Baixa iluminação}\\[2pt]
+$\mu = \dfrac{1}{N}\displaystyle\sum Y$\\[3pt]
+{\scriptsize escura se $\mu < \tau_\mu$}
+\column{0.245\textwidth}
+\rotulo{Compressão JPEG}\\[2pt]
+$B = \dfrac{D_{\text{borda}}}{D_{\text{interno}}}$\\[3pt]
+{\scriptsize blocos de $8{\times}8$ se $B > \tau_B$}\\
+\fonte{Wang2002Blockiness}
+\column{0.245\textwidth}
+\rotulo{Ruído}\\[2pt]
+$\hat\sigma = \dfrac{\operatorname{med}|HH_1|}{0{,}6745}$\\[3pt]
+{\scriptsize \textit{wavelet}; ruidosa se $\hat\sigma > \tau_\sigma$}\\
+\fonte{Donoho1994Wavelet}
+\column{0.245\textwidth}
+\rotulo{Borramento}\\[2pt]
+$V_L = \operatorname{Var}(\nabla^2 Y)$\\[3pt]
+{\scriptsize poucas bordas se $V_L < \tau_L$}\\
+\fonte{PechPacheco2000Laplacian}
+\end{columns}
+
+\vspace{0.2cm}
+\centering
+\includegraphics[width=\textwidth]{detector_medidas.pdf}\\[0pt]
+{\scriptsize\color{tinta2}Calibração: 100 imagens $\times$ 5 versões. Cada ponto é uma versão; o limiar $\tau$ maximiza a acurácia balanceada.}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{Restauração: uma técnica clássica para cada degradação}
+\centering
+\begin{tikzpicture}[every node/.style={inner sep=0}]
+  \foreach \d/\deg/\tec/\form/\ref [count=\k from 0] in {
+      escuro/Baixa iluminação/Correção gama/{$\hat f = g^{\gamma}$, \; $\gamma = \frac{\ln 0{,}5}{\ln \mu}$}/Gonzalez2018DIP,
+      jpeg/Compressão JPEG/Filtro bilateral/{peso espacial $\times$ peso de intensidade}/Tomasi1998Bilateral,
+      ruido/Ruído/\textit{Non-local means}/{média de janelas parecidas, $h = \hat\sigma$}/Buades2005NLM,
+      borramento/Borramento/Máscara de nitidez/{$\hat f = g + \alpha\,(g - G_s * g)$}/Gonzalez2018DIP}{
+    \begin{scope}[xshift=\k*3.62cm]
+      \node[anchor=north west, font=\fontsize{6.5}{7.5}\selectfont\bfseries, text=deg] at (0,0) {\deg};
+      \node[anchor=north west, font=\small\bfseries, text=navy] at (0,-0.35) {\tec};
+      \node[anchor=north west] (a\k) at (0,-0.95) {\includegraphics[width=1.68cm]{rest_\d_antes}};
+      \node[anchor=north west] (b\k) at (1.76,-0.95) {\includegraphics[width=1.68cm]{rest_\d_depois}};
+      \node[anchor=north, font=\fontsize{6}{7}\selectfont\color{deg}] at ($(a\k.south)+(0,-0.07)$) {antes};
+      \node[anchor=north, font=\fontsize{6}{7}\selectfont\color{rest}] at ($(b\k.south)+(0,-0.07)$) {depois};
+      \node[anchor=north west, text width=3.4cm, align=left, font=\scriptsize] at (0,-2.55) {\form\\[1pt]\fonte{\ref}};
+    \end{scope}
+  }
+\end{tikzpicture}
+
+\vspace{0.35cm}
+\begin{tikzpicture}[node distance=0.25cm]
+  \node[caixa, fill=white] (s1) {\textbf{1} iluminação};
+  \node[caixa, fill=white, right=of s1] (s2) {\textbf{2} blocos};
+  \node[caixa, fill=white, right=of s2] (s3) {\textbf{3} ruído};
+  \node[caixa, fill=white, right=of s3] (s4) {\textbf{4} nitidez};
+  \draw[seta] (s1) -- (s2); \draw[seta] (s2) -- (s3); \draw[seta] (s3) -- (s4);
+  \node[right=0.4cm of s4, text width=7.1cm, align=left, font=\scriptsize, text=tinta2]
+    {Ordem fixa, com as medidas recalculadas a cada etapa. O aguçamento vem por último porque amplificaria o ruído e as bordas dos blocos.};
+\end{tikzpicture}
+\end{frame}
+
+% ===========================================================================
+\section{Metodologia}
+% ===========================================================================
+
+\begin{frame}{Desenho experimental}
+\centering
+\begin{tikzpicture}[node distance=0.3cm, every node/.style={font=\scriptsize}]
+  \node[caixa, text width=1.75cm] (coco) {\textbf{MS COCO}\\\textbf{val2017}\\5\,000 imagens\\\fonte{Lin2014COCO}};
+  \node[caixa, right=of coco, text width=1.5cm] (sort) {\textbf{Sorteio}\\600 imagens\\semente fixa};
+  \node[caixa, right=0.45cm of sort, yshift=0.62cm, text width=1.95cm, fill=white] (cal) {\textbf{100 calibração}\\escolha de $\tau$};
+  \node[caixa, right=0.45cm of sort, yshift=-0.62cm, text width=1.95cm, fill=rest!10, draw=rest] (ava) {\textbf{500 avaliação}\\fora da calibração};
+  \node[caixa, right=of ava, text width=2.15cm] (ver) {\textbf{$\times$ 10 versões}\\original + 4 degrad.,\\sem e com restauração};
+  \node[caixa, right=of ver, text width=1.65cm] (mod) {\textbf{$\times$ 3 modelos}\\BLIP, GIT,\\Florence-2};
+  \node[caixa, right=of mod, text width=1.3cm, fill=navy, draw=navy, text=white] (tot) {\textbf{15\,000}\\legendas};
+  \draw[seta] (coco) -- (sort);
+  \draw[seta] (sort.east) -- ++(0.15,0) |- (cal.west);
+  \draw[seta] (sort.east) -- ++(0.15,0) |- (ava.west);
+  \draw[seta] (ava) -- (ver);
+  \draw[seta] (ver) -- (mod);
+  \draw[seta] (mod) -- (tot);
+  \draw[seta, mudo] (cal.east) -| node[pos=0.25, above, font=\fontsize{6}{7}\selectfont, text=mudo] {limiares} (ver.north);
+\end{tikzpicture}
+
+\vspace{0.45cm}
+\includegraphics[width=\textwidth]{degradacoes_exemplo.png}\\[-1pt]
+\begin{tikzpicture}
+  \foreach \txt [count=\k from 0] in {sem degradação,{$\sigma = 0{,}10$ (gaussiano)},{$\sigma = 3$ px (gaussiano)},{qualidade 10},{$g = 0{,}5\,f^{2}$}}{
+    \node[text width=2.75cm, align=center, font=\fontsize{7}{8}\selectfont\color{tinta2}] at (\k*2.88,0) {\txt};
+  }
+\end{tikzpicture}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{Modelos avaliados e métricas}
+\begin{columns}[T]
+\column{0.4\textwidth}
+\rotulo{Modelos (pesos públicos, sem ajuste)}\\[4pt]
+\begin{tikzpicture}[every node/.style={font=\scriptsize}]
+  \foreach \nome/\ano/\desc/\ref [count=\k from 0] in {
+      BLIP/2022/{ViT + decodificador; pré-treino com filtragem de legendas}/Li2022BLIP,
+      GIT/2022/{um codificador de imagem e um decodificador de texto}/Wang2022GIT,
+      Florence-2/2024/{\textit{seq2seq} instruído por \textit{prompt} (\texttt{<CAPTION>})}/Xiao2024Florence2}{
+    \node[caixa, anchor=north west, text width=5.2cm, align=left, minimum height=1.05cm] at (0,-\k*1.22)
+      {{\color{navy}\bfseries\nome}\;{\color{mudo}\ano}\hfill\fonte{\ref}\\[1pt]\desc};
+  }
+\end{tikzpicture}\\[3pt]
+{\fontsize{6.5}{8}\selectfont\color{tinta2}Versões \textit{base}, decodificação gulosa, até 30 \textit{tokens}, GPU T4.}
+
+\column{0.58\textwidth}
+\rotulo{Métricas}\\[6pt]
+\begin{tikzpicture}[every node/.style={font=\scriptsize}]
+  \node[caixa, fill=navy, draw=navy, text=white, text width=1.4cm] (leg) {legenda gerada};
+  \node[caixa, fill=white, left=1.35cm of leg, text width=1.4cm] (ref) {5 legendas humanas};
+  \node[caixa, fill=white, right=1.35cm of leg, text width=1.4cm] (img) {imagem \textbf{original}};
+  \draw[seta, <->] (ref) -- node[above, font=\fontsize{6.5}{7.5}\selectfont, align=center] {BLEU-4\\ROUGE-L\\CIDEr} (leg);
+  \draw[seta, <->] (leg) -- node[above, font=\fontsize{6.5}{7.5}\selectfont] {CLIPScore} (img);
+  \node[below=0.15cm of ref.south west, anchor=north west, text width=3.75cm, align=left, font=\fontsize{6.5}{8}\selectfont, text=tinta2]
+    {\textbf{com referência}: \textbf{CIDEr} pondera os n-gramas pela raridade e é a métrica principal da área};
+  \node[below=0.15cm of img.south east, anchor=north east, text width=3.75cm, align=left, font=\fontsize{6.5}{8}\selectfont, text=tinta2]
+    {\textbf{sem referência}: compatibilidade com a imagem original, e não com a degradada};
+\end{tikzpicture}\\[2pt]
+\fonte{Papineni2002BLEU}\,\fonte{Lin2004ROUGE}\,\fonte{Vedantam2015CIDEr}\,\fonte{Hessel2021CLIPScore}
+
+\vspace{0.3cm}
+\begin{tikzpicture}
+  \node[draw=rest, fill=rest!8, rounded corners=3pt, text width=7.7cm, inner sep=5pt, align=left, font=\scriptsize]
+    {\textbf{Significância:} teste de Wilcoxon pareado \fonte{Wilcoxon1945} entre a mesma imagem sem e com restauração, para cada modelo e degradação.\\
+     {\color{tinta2}$^{*}\,p < 0{,}05$ \quad $^{**}\,p < 0{,}01$}};
+\end{tikzpicture}
+\end{columns}
+\end{frame}
+
+% ===========================================================================
+\section{Resultados}
+% ===========================================================================
+
+\begin{frame}{O detector reconhece a degradação certa}
 \begin{columns}[c]
-\column{0.5\textwidth}
+\column{0.55\textwidth}
 \centering
-\small
-\renewcommand{\arraystretch}{1.25}
-\begin{tabular}{lcccc}
-\toprule
-\textbf{Entrada} & \textbf{Gama} & \textbf{Bilat.} & \textbf{NLM} & \textbf{Nitidez} \\
-\midrule
-Original & 0,05 & 0,00 & 0,02 & 0,00 \\
-Ruído & 0,05 & 0,00 & \bom{0,99} & 0,00 \\
-Borramento & 0,05 & 0,00 & 0,00 & \bom{1,00} \\
-JPEG & 0,05 & \bom{1,00} & 0,00 & 0,00 \\
-Escura & \bom{0,98} & 0,00 & 0,01 & 0,00 \\
-\bottomrule
-\end{tabular}\\[0.4em]
-\scriptsize Fração das 500 imagens de avaliação em que cada etapa foi acionada
-\column{0.48\textwidth}
-\begin{itemize}
-  \item Cada degradação detectada em \textbf{$\geq$ 97,8\%} das imagens
-  \item Falso positivo típico: gama em \textbf{5\%} das imagens --- fotos naturalmente escuras
-  \item Imagens limpas preservadas: legendas \textbf{idênticas} em 94--96\% dos casos, $\Delta$CIDEr $\leq$ 0,005
-\end{itemize}
+\renewcommand{\arraystretch}{1.45}
+\setlength{\tabcolsep}{7pt}
+{\scriptsize
+\begin{tabular}{r|cccc}
+\multicolumn{1}{r}{} & \multicolumn{4}{c}{\rotulo{etapa acionada}} \\[2pt]
+\rotulo{entrada} & Gama & Bilateral & NLM & Nitidez \\
+\hline
+Original & \cel{5}{0,05} & \cel{0}{0,00} & \cel{2}{0,02} & \cel{0}{0,00} \\
+Escura & \cel{98}{0,98} & \cel{0}{0,00} & \cel{1}{0,01} & \cel{0}{0,00} \\
+JPEG & \cel{5}{0,05} & \cel{100}{1,00} & \cel{0}{0,00} & \cel{0}{0,00} \\
+Ruído & \cel{5}{0,05} & \cel{0}{0,00} & \cel{99}{0,99} & \cel{0}{0,00} \\
+Borramento & \cel{5}{0,05} & \cel{0}{0,00} & \cel{0}{0,00} & \cel{100}{1,00} \\
+\end{tabular}}\\[5pt]
+{\fontsize{6.5}{8}\selectfont\color{tinta2}Fração das 500 imagens de avaliação em que cada etapa foi acionada.}
+
+\column{0.42\textwidth}
+\num{$\geq$ 97,8\%}\\
+{\scriptsize das imagens com cada degradação detectadas pela etapa correta}\\[8pt]
+\num{5\%}\\
+{\scriptsize de falsos positivos da correção gama, em fotos \textbf{naturalmente escuras}}\\[8pt]
+\num{94--96\%}\\
+{\scriptsize das legendas de imagens limpas ficaram \textbf{idênticas} com o pipeline ($\Delta$CIDEr $\leq$ 0,005)}
 \end{columns}
 \end{frame}
 
 % ---------------------------------------------------------------------------
-\begin{frame}{Imagens originais: qualidade $\times$ custo}
+\begin{frame}{Qualidade $\times$ custo}
+\begin{columns}[T]
+\column{0.5\textwidth}
+\rotulo{Modelos nas imagens originais}\\[2pt]
+\centering\includegraphics[width=\linewidth]{qualidade_custo.pdf}
+\column{0.5\textwidth}
+\rotulo{Custo do módulo de restauração (CPU)}\\[2pt]
+\centering\includegraphics[width=\linewidth]{custo_restauracao.pdf}
+\end{columns}
+\vspace{0.25cm}
+\begin{columns}[T]
+\column{0.5\textwidth}
+\scriptsize \textbf{Florence-2} tem as melhores legendas, mas é 9$\times$ mais lento que o \textbf{GIT}, que oferece o melhor equilíbrio.
+\column{0.5\textwidth}
+\scriptsize Detectar e restaurar custa \textbf{8 a 11 ms}, menos que a legenda mais rápida. A exceção é o NLM, com \ruim{295 ms}.
+\end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{Borramento e JPEG são as degradações mais prejudiciais}
 \centering
-\renewcommand{\arraystretch}{1.3}
-\begin{tabular}{lccccc}
-\toprule
-\textbf{Modelo} & \textbf{BLEU-4} & \textbf{ROUGE-L} & \textbf{CIDEr} & \textbf{CLIPScore} & \textbf{Tempo (ms)} \\
-\midrule
-BLIP & 0,310 & 0,534 & 1,056 & 0,721 & 82,4 \\
-GIT & 0,401 & 0,598 & 1,413 & 0,762 & \bom{35,9} \\
-Florence-2 & \bom{0,427} & \bom{0,620} & \bom{1,543} & \bom{0,769} & 317,0 \\
-\bottomrule
-\end{tabular}
+\includegraphics[width=\textwidth]{queda_degradacao.pdf}
 
-\vspace{1.2em}
-\begin{itemize}
-  \item \textbf{Florence-2}: melhores legendas, mas quase 9$\times$ mais lento que o GIT
-  \item \textbf{GIT}: melhor equilíbrio entre qualidade e custo
-  \item \textbf{BLIP}: legendas curtas (7,2 palavras), abaixo nos dois critérios
-\end{itemize}
+\vspace{0.3cm}
+\begin{columns}[T]
+\column{0.48\textwidth}
+\begin{tikzpicture}
+  \node[draw=deg, fill=deg!8, rounded corners=3pt, text width=6.3cm, inner sep=5pt, align=left, font=\scriptsize]
+    {\textbf{Perdem informação estrutural:} o borramento remove altas frequências, e o JPEG com qualidade 10 descarta detalhes e cria bordas de bloco.};
+\end{tikzpicture}
+\column{0.48\textwidth}
+\begin{tikzpicture}
+  \node[draw=linha, fill=painel, rounded corners=3pt, text width=6.3cm, inner sep=5pt, align=left, font=\scriptsize]
+    {\textbf{Preservam a estrutura:} o escurecimento é monotônico e invertível; com $\sigma = 0{,}10$, a cena continua visível sob o ruído.};
+\end{tikzpicture}
+\end{columns}
 \end{frame}
 
 % ---------------------------------------------------------------------------
-\begin{frame}{Efeito das degradações e da restauração}
+\begin{frame}{Efeito da restauração no CIDEr}
 \centering
-\includegraphics[height=0.72\textheight]{robustez.png}\\[0.1em]
-\small Restauração melhora o CIDEr em \textbf{8/12} casos (5 signif.) e o CLIPScore em \textbf{9/12} (6 signif.)
+\includegraphics[width=\textwidth]{efeito_restauracao.pdf}
+
+\vspace{0.2cm}
+\begin{tikzpicture}
+  \node[fill=painel, rounded corners=3pt, text width=13.9cm, inner sep=6pt, align=center]
+    {{\footnotesize \textbf{CIDEr} melhora em \textbf{8 de 12} casos (5 significativos) \quad·\quad \textbf{CLIPScore} melhora em \textbf{9 de 12} (6 significativos)}\\[2pt]
+     {\fontsize{6.5}{8}\selectfont\color{tinta2}$\Delta$ = restaurada $-$ degradada \quad·\quad Wilcoxon pareado: $^{*}p{<}0{,}05$ \; $^{**}p{<}0{,}01$}};
+\end{tikzpicture}
 \end{frame}
 
 % ---------------------------------------------------------------------------
-\begin{frame}{Resultado por degradação}
-\small
-\renewcommand{\arraystretch}{1.45}
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{llll}
-\toprule
-\textbf{Degradação} & \textbf{Queda no CIDEr}\,{\scriptsize(GIT / Flor.)} & \textbf{Restauração} & \textbf{Efeito da restauração} \\
-\midrule
-Baixa iluminação & $-$8,2\% / $-$2,4\% & correção gama & \bom{recupera 91\% / 99\%} \\
-Borramento & $-$16,1\% / $-$19,2\% & máscara de nitidez & \bom{recupera 27--30\%} \\
-JPEG & $-$25,6\% / $-$13,4\% & filtro bilateral & +7,8\% no GIT; nulo no Florence-2 \\
-Ruído & $-$8,4\% / $-$4,2\% & \textit{non-local means} & \ruim{piora nos 3 modelos} \\
-\bottomrule
-\end{tabular}}
-
-\vspace{1em}
-\begin{itemize}
-  \item Borramento e JPEG destroem informação estrutural; escurecimento é invertível
-  \item Custo da restauração: \textbf{8 a 12 ms} por imagem --- exceto o NLM, com \ruim{296 ms}
-\end{itemize}
+\begin{frame}{Veredito por técnica de restauração}
+\centering
+\begin{tikzpicture}
+  \foreach \icone/\cor/\tec/\deg/\num/\txt [count=\k from 0] in {
+      \certo/bom/Correção gama/Baixa iluminação/{91--99\%}/{da perda recuperada (GIT e Florence-2); o escurecimento é invertível},
+      \parcial/aviso/Máscara de nitidez/Borramento/{27--30\%}/{da perda recuperada, significativo nos 3 modelos; realça, mas não recria detalhes},
+      \parcial/aviso/Filtro bilateral/JPEG/{+7,8\%}/{no CIDEr do GIT, o mais afetado; efeito nulo no Florence-2},
+      \errado/ruim/\textit{Non-local means}/Ruído/{$-$14\%}/{no CIDEr do BLIP; piora também GIT ($-$6\%) e Florence-2 ($-$10\%), pois remove texturas}}{
+    \node[draw=\cor, line width=0.8pt, fill=white, rounded corners=4pt, anchor=north west, inner sep=7pt]
+      (c\k) at (\k*3.6cm,0) {\parbox[t][5.0cm][t]{3.0cm}{\raggedright
+        \icone\\[6pt]
+        {\fontsize{6.5}{7.5}\selectfont\bfseries\color{mudo}\MakeUppercase{\deg}}\\[1pt]
+        {\small\bfseries\color{navy}\tec}\\[9pt]
+        {\fontsize{19}{21}\selectfont\bfseries\color{\cor}\num}\\[5pt]
+        {\small\txt}}};
+    \fill[\cor] (c\k.north west) ++(0.12,0) rectangle ($(c\k.north east)+(-0.12,-0.07)$);
+  }
+\end{tikzpicture}
 \end{frame}
 
 % ---------------------------------------------------------------------------
-\begin{frame}{Caso de sucesso: borramento}
+\begin{frame}{Exemplo de sucesso: borramento}
 \centering
 \includegraphics[width=\textwidth]{exemplo_legendas.png}
 \begin{columns}[T]
 \column{0.32\textwidth}\scriptsize
-\textbf{BLIP:} a cat sitting on a wooden bench \\ \textbf{GIT:} a kitten sitting on a wooden pallet \\ \textbf{Flor.:} a kitten sitting on a wooden bench in front of a wall
+\textbf{BLIP:} a cat sitting on a wooden bench\\
+\textbf{GIT:} a kitten sitting on a wooden pallet\\
+\textbf{Flor.:} a kitten sitting on a wooden bench in front of a wall
 \column{0.32\textwidth}\scriptsize
-\textbf{BLIP:} a cat sitting on a bench in a room \\ \textbf{GIT:} \ruim{the head of a cat} \\ \textbf{Flor.:} a cat sitting on a \ruim{radiator} in a room
+\textbf{BLIP:} a cat sitting on a bench in a room\\
+\textbf{GIT:} \ruim{the head of a cat}\\
+\textbf{Flor.:} a cat sitting on a \ruim{radiator} in a room
 \column{0.32\textwidth}\scriptsize
-\textbf{BLIP:} a cat sitting on a bench in a room \\ \textbf{GIT:} \bom{a cat sitting on a bench} \\ \textbf{Flor.:} \bom{a small kitten sitting on a wooden bench}
+\textbf{BLIP:} a cat sitting on a bench in a room\\
+\textbf{GIT:} \bom{a cat sitting on a bench}\\
+\textbf{Flor.:} \bom{a small kitten sitting on a wooden bench}
 \end{columns}
-\vspace{0.6em}
-\small A máscara de nitidez devolve as bordas e os modelos voltam a ver \textbf{um gato sobre um banco}
+\vspace{0.3cm}
+\centering\small A máscara de nitidez devolve as bordas, e os modelos voltam a ver \textbf{um gato sobre um banco}.
 \end{frame}
 
 % ---------------------------------------------------------------------------
-\begin{frame}{Caso de falha: ruído}
+\begin{frame}{Exemplo de falha: ruído}
 \centering
-\includegraphics[width=0.86\textwidth]{exemplo_ruido.png}
+\includegraphics[width=0.88\textwidth]{exemplo_ruido.png}
 \begin{columns}[T]
 \column{0.32\textwidth}\scriptsize
-\textbf{BLIP:} a cat drinking water from a sink \\ \textbf{GIT:} a cat drinking water from a sink in a bathroom \\ \textbf{Flor.:} a black cat drinking water from a faucet
+\textbf{BLIP:} a cat drinking water from a sink\\
+\textbf{GIT:} a cat drinking water from a sink in a bathroom\\
+\textbf{Flor.:} a black cat drinking water from a faucet
 \column{0.32\textwidth}\scriptsize
-\textbf{BLIP:} a cat drinking water from a sink \\ \textbf{GIT:} a cat is drinking water from a sink \\ \textbf{Flor.:} a black cat drinking water from a bathroom sink
+\textbf{BLIP:} a cat drinking water from a sink\\
+\textbf{GIT:} a cat is drinking water from a sink\\
+\textbf{Flor.:} a black cat drinking water from a bathroom sink
 \column{0.32\textwidth}\scriptsize
-\textbf{BLIP:} a \ruim{dog} is standing in a bathroom sink \\ \textbf{GIT:} a black cat is standing in a \ruim{bathtub} \\ \textbf{Flor.:} a \ruim{black towel} is in a sink with soap
+\textbf{BLIP:} a \ruim{dog} is standing in a bathroom sink\\
+\textbf{GIT:} a black cat is standing in a \ruim{bathtub}\\
+\textbf{Flor.:} a \ruim{black towel} is in a sink with soap
 \end{columns}
-\vspace{0.5em}
-\small Com ruído os três modelos acertam; o NLM apaga o pelo e o filete de água
+\vspace{0.25cm}
+\centering\small Com ruído os três modelos acertam; o NLM apaga o pelo e o filete de água, e as legendas pioram.
 \end{frame}
 
 % ---------------------------------------------------------------------------
-\begin{frame}{Análise manual de erros}
+\begin{frame}{Análise manual de 180 legendas}
 \begin{columns}[c]
-\column{0.46\textwidth}
+\column{0.55\textwidth}
 \centering
-\small
-\renewcommand{\arraystretch}{1.25}
-\begin{tabular}{lccc}
-\toprule
- & \textbf{Orig.} & \textbf{Degr.} & \textbf{Rest.} \\
-\midrule
-Correta & 48 & 44 & 45 \\
-Objeto trocado & 1 & \ruim{6} & 5 \\
-Omissão & 4 & 4 & 5 \\
-Atributo & 3 & 3 & 2 \\
-Relação & 3 & 1 & 2 \\
-Alucinação & 1 & 2 & 1 \\
-\bottomrule
-\end{tabular}\\[0.4em]
-\scriptsize 20 pares sorteados $\times$ 3 modelos (60 legendas por coluna)
-\column{0.52\textwidth}
-\small
-\begin{itemize}
-  \item Degradações causam sobretudo \textbf{troca de objetos parecidos}: jornal $\to$ livro, laranja $\to$ bola
-  \item Corretas: Florence-2 51/60, GIT 49/60, BLIP 37/60 --- o BLIP \textbf{omite} o elemento principal
-  \item Parte dos erros já ocorre na imagem original: limitação do modelo, não da imagem
+\includegraphics[width=\linewidth]{erros_manuais.pdf}\\[3pt]
+{\fontsize{6.5}{8}\selectfont\color{tinta2}20 pares (imagem, degradação) sorteados $\times$ 3 modelos: 60 legendas por versão.}
+\column{0.43\textwidth}
+\begin{itemize}\setlength{\itemsep}{6pt}
+  \item Degradações causam sobretudo \textbf{troca entre objetos parecidos}: jornal $\to$ livro, laranja $\to$ bola, guarda-chuva $\to$ bastão
+  \item Corretas: Florence-2 \textbf{51}/60, GIT \textbf{49}/60, BLIP \textbf{37}/60; o BLIP costuma \textbf{omitir} o elemento principal
+  \item Em 9 dos 20 pares, algum modelo já errava na imagem original: limitação do modelo, não da imagem
 \end{itemize}
 \end{columns}
 \end{frame}
 
-% ---------------------------------------------------------------------------
-\begin{frame}{Conclusões}
-\begin{itemize}
-  \item Um detector simples, com medidas clássicas de PDI, identifica a degradação em $\geq$ 97,8\% dos casos sem prejudicar imagens limpas
-  \item A restauração \bom{elimina a perda por baixa iluminação} e \bom{reduz a de borramento e JPEG}, com custo de $\approx$ 10 ms
-  \item A filtragem de ruído \ruim{piora as legendas}: melhorar a aparência da imagem $\neq$ preservar o que o modelo usa para reconhecer
-\end{itemize}
+% ===========================================================================
+\section{Conclusão}
+% ===========================================================================
 
-\begin{block}{Trabalhos futuros}
-\small
-Escolher os parâmetros da restauração pelas métricas de legendas $\cdot$ remover ou suavizar o NLM $\cdot$ degradações combinadas e em várias intensidades $\cdot$ comparar com restauração por aprendizado profundo e modelos maiores
-\end{block}
+\begin{frame}{Conclusões}
+\begin{tikzpicture}
+  \foreach \icone/\cor/\tit/\txt [count=\k from 0] in {
+      \certo/bom/{Detecta bem}/{Medidas clássicas identificam a degradação em $\geq$ 97,8\% dos casos e não alteram as imagens limpas.},
+      \parcial/aviso/{Recupera parte da perda}/{Elimina a perda por pouca luz e reduz a de borramento e JPEG, com cerca de 10 ms por imagem.},
+      \errado/ruim/{Filtrar ruído prejudica}/{Melhorar a aparência da imagem não é o mesmo que preservar o que o modelo usa para reconhecer.}}{
+    \node[draw=\cor, line width=0.8pt, rounded corners=4pt, anchor=north west, inner sep=7pt]
+      (c\k) at (\k*4.83cm,0) {\parbox[t][2.75cm][t]{4.1cm}{\raggedright
+        \icone\\[6pt]{\normalsize\bfseries\color{navy}\tit}\\[5pt]{\small\txt}}};
+  }
+\end{tikzpicture}
+
+\vspace{0.45cm}
+\rotulo{Trabalhos futuros}\\[5pt]
+\begin{tikzpicture}[every node/.style={caixa, fill=white, font=\scriptsize, minimum height=0.62cm}]
+  \node (f1) {ajustar a restauração pelas métricas de legenda};
+  \node[right=0.2cm of f1] (f2) {suavizar ou remover o NLM};
+  \node[right=0.2cm of f2] (f3) {degradações combinadas};
+  \node[below=0.18cm of f1.south west, anchor=north west] (f4) {várias intensidades de degradação};
+  \node[right=0.2cm of f4] (f5) {restauração por aprendizado profundo};
+  \node[right=0.2cm of f5] (f6) {modelos de maior porte};
+\end{tikzpicture}
 \end{frame}
 
 % ---------------------------------------------------------------------------
-\begin{frame}[standout]
-Obrigado!\\[1em]
-\normalsize Perguntas?\\[1.5em]
-\footnotesize\url{https://github.com/Brendagnasc/pdi-image-captioning}
+\section{Referências}
+\begin{frame}[allowframebreaks]{Referências bibliográficas}
+\semlinks
+\bibliographystyle{apacite}
+\bibliography{referencias}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[navy] (current page.south west) rectangle (current page.north east);
+  \fill[rest] ($(current page.west)+(0,-0.03)$) rectangle ($(current page.west)+(1.6cm,0.03)$);
+  \node[anchor=west, text=white, font=\fontsize{30}{34}\selectfont\bfseries] at ($(current page.west)+(2cm,0.55cm)$) {Obrigado!};
+  \node[anchor=west, text=white!75!navy, font=\large] at ($(current page.west)+(2cm,-0.45cm)$) {Perguntas?};
+  \node[anchor=south west, text=white!75!navy, font=\small] at ($(current page.south west)+(2cm,0.8cm)$) {github.com/Brendagnasc/pdi-image-captioning};
+\end{tikzpicture}
 \end{frame}
 
 \end{document}
