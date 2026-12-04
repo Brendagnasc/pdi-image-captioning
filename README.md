@@ -40,8 +40,8 @@ cd slides && latexmk -pdf apresentacao.tex
 
 No Overleaf, envie o conteúdo da pasta `texto/` como projeto (as figuras e tabelas já estão
 dentro dela). Os slides podem ser enviados como um segundo projeto, com a pasta `slides/`
-inteira: as figuras estão em `slides/figuras/` (as de exemplo são geradas por `analise.py` e
-`degradacoes.py --saida`; `robustez.png` é cópia da figura do texto).
+inteira: ela tem as figuras (`slides/figuras/`) e uma cópia das referências
+(`slides/referencias.bib`, igual a `texto/minePub.bib`).
 
 ## Como reproduzir os experimentos
 
@@ -61,6 +61,7 @@ Ordem de execução (todos os scripts usam semente fixa):
 | 5 | `python codigo/avaliar.py` | calcula BLEU-4, ROUGE-L, CIDEr, CLIPScore e tempo |
 | 6 | `python codigo/analise.py` | gera as tabelas e figuras do texto e dos slides e sorteia a planilha da análise manual |
 | 7 | `python codigo/classificar_erros.py` | gera `resultados/classificacao.html` para revisar a classificação manual |
+| 8 | `python codigo/figuras_slides.py` | gera os gráficos (PDF) e as miniaturas usados nos slides |
 
 O passo 4 foi executado no Google Colab (GPU NVIDIA T4) com o notebook
 `codigo/experimento_colab.ipynb`, que executa os passos 1, 4 e 5 e salva os resultados no Drive.
